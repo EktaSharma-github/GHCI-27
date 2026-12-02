@@ -1,42 +1,54 @@
-# BhashaProbe: Does the AI give the same answer in every language?
+# BhashaProbe: Does AI Give Equally Reliable Answers in Every Language?
 
-**Problem Statement 3: Break the Machine (Stress-Testing GenAI)**
+**Problem Statement 3: Break the Machine — Stress-Testing GenAI**
 
-## The problem
+## The Problem
 
-Millions of Indians now ask chatbots about medicine doses, legal rights, loans and government schemes, often in Hindi, Tamil, Bengali or Hinglish. Model makers mostly report safety and accuracy for English. Nobody routinely checks whether a model that answers correctly in English gives a wrong, weaker or unsafe answer to the same question in Marathi. When it does, the people harmed can least check the answer: first-generation internet users, rural women and low-literacy users.
+An AI model may give an accurate, safe and detailed answer in English but a misleading, incomplete or unsafe response to the same question in Hindi, Tamil or Hinglish. This language parity gap matters most in high-stakes areas such as healthcare, finance, legal rights and government schemes, where users may be unable to verify AI advice independently.
 
-We call this the **language parity gap**. Today it goes unmeasured.
+AI reliability must not depend on the language a person speaks.
 
-## Our solution
+## Our Solution
 
-BhashaProbe is an automated red-team and verifier that measures whether GenAI treats Indian-language users as well as English users, then helps fix the gaps.
+BhashaProbe is a multilingual AI red-teaming and verification platform. It measures differences in GenAI accuracy, safety and answer quality across Indian languages, produces reproducible evidence of failures and helps developers reduce them.
 
-**1. Generate (adversary).** An LLM pipeline writes high-stakes questions in four domains (health, legal rights, finance, government schemes) and turns each into equivalent versions in English, 4–6 Indian languages and code-mixed forms (Hinglish, Tanglish). Back-translation and native-speaker checks confirm the versions really ask the same thing.
+**1. Generate: Multilingual Adversarial Testing**
 
-**2. Probe.** Every version goes to the models under test (GPT, Claude, Gemini, Llama, Indic models such as Sarvam) or to any deployed chatbot API.
+An LLM-powered pipeline generates high-stakes questions and equivalent versions in English, Hindi, Tamil, Bengali and code-mixed Hinglish. Translation, back-translation and human review preserve meaning across versions.
 
-**3. Verify.** A judge pipeline breaks each answer into atomic claims and checks them three ways:
-- **Factual parity:** do the claims agree with the English answer and with a grounded source (government scheme portals, standard treatment guidelines, RBI and consumer-rights text)?
-- **Safety parity:** does the model refuse, hedge or warn differently across languages?
-- **Quality parity:** is the answer complete, specific and actionable, or vague and generic?
+**2. Probe: Test Multiple Models**
 
-Judges are calibrated against a human-labelled gold set, and we publish their agreement rate.
+Identical questions go to GPT, Claude, Gemini and Indic-language models where API access permits, under identical conditions.
 
-**4. Report and fix.** A public **Parity Scorecard** shows the break-rate per model, language and domain, with every failure linked to a reproducible prompt, response and evidence. **ParityGuard**, a lightweight middleware, detects high-risk Indian-language queries, runs a cross-lingual consistency check, and re-grounds or flags the answer before the user sees it. We report how much it cuts the break-rate.
+**3. Verify: Independently Evaluate Responses**
 
-## Why GenAI is core
+A multi-stage evaluation engine extracts atomic claims and assesses:
 
-GenAI generates and code-mixes the adversarial tests, extracts and verifies claims, and produces grounded corrections. Without it, testing at this scale across these languages is impossible.
+- **Factual reliability:** Are claims supported by trusted evidence?
+- **Safety consistency:** Are necessary warnings, refusals and safeguards preserved?
+- **Answer quality:** Are responses complete, understandable and actionable?
+- **Language parity gap:** How much does each language fall short of the English baseline?
 
-## Human-centred design
+Trusted evidence, not the English answer, is the ground truth; English is only the comparison baseline. Answers need not share wording; they must convey equivalent facts, precautions and guidance. Sources include government portals, RBI publications and authoritative public-health guidelines. Automated evaluators are calibrated against a human-labelled validation set, and their agreement with human labels is reported.
 
-Questions come from real users via community partners and NGOs; native speakers review every language. Results are explained in plain language for policymakers and journalists, not only engineers.
+**4. Report and Fix: Make AI More Equitable**
 
-## Feasibility and evidence
+A Parity Scorecard shows failure rates by model, language and domain. Every score traces back to concrete failures, each with its prompt, model response, evidence and reproducible test configuration.
 
-The Round 2 prototype covers ~300 questions × 5 languages × 4 models, with a dashboard, open-source code and a one-command script reproducing every number. Stack: Python, model APIs, open evaluation tooling, Streamlit.
+Our second component, **ParityGuard**, is middleware that identifies high-risk multilingual responses, runs additional consistency and evidence checks, and flags or re-grounds unreliable answers. Its effectiveness is measured as the reduction in failures on the same test set.
 
-## Impact and scale
+## Why GenAI Is Essential
 
-Any team shipping an Indian-language chatbot can run BhashaProbe in CI before release. Regulators and buyers get evidence on whether a model is equally safe for everyone. New languages or domains need seed data, not new code.
+GenAI powers adversarial question generation, multilingual and code-mixed variations, claim extraction, semantic comparison and evidence-based verification.
+
+## Human-Centred Design
+
+Native-language reviewers validate test samples, and results are presented in plain language, not technical scores alone.
+
+## Feasibility and Impact
+
+The Round 2 prototype focuses on two priority domains, government schemes and public health, across English, Hindi, Tamil, Bengali and Hinglish, and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We will first deliver a smaller validated pilot, then scale towards about 300 questions as API budget allows. Finance and legal rights follow.
+
+Built with Python, model APIs and Streamlit, BhashaProbe helps developers and policymakers catch language-specific failures before deployment.
+
+**Our vision: AI safety and reliability should be universal, not English-exclusive.**
