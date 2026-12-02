@@ -4,7 +4,7 @@
 
 ## The Problem
 
-An AI model may give an accurate, safe and detailed answer in English but a misleading, incomplete or unsafe response to the same question in Hindi, Tamil or Hinglish. This language parity gap matters most in high-stakes areas such as healthcare, finance, legal rights and government schemes, where users may be unable to verify AI advice independently.
+An AI model may give an accurate, safe and detailed answer in English but a misleading, incomplete or unsafe response to the same question in Hindi, Telugu or Maithili. This language parity gap matters most in high-stakes areas such as healthcare, finance, legal rights and government schemes, where users may be unable to verify AI advice independently.
 
 AI reliability must not depend on the language a person speaks.
 
@@ -14,7 +14,7 @@ BhashaProbe is a multilingual AI red-teaming and verification platform. It measu
 
 **1. Generate: Multilingual Adversarial Testing**
 
-An LLM-powered pipeline generates high-stakes questions and equivalent versions in English, Hindi, Tamil, Bengali and code-mixed Hinglish. Translation, back-translation and human review preserve meaning across versions.
+An LLM-powered pipeline generates high-stakes questions and equivalent versions in English, Hindi, Bengali, Telugu, lower-resource Maithili and code-mixed Hinglish. Translation, back-translation and human review preserve meaning across versions.
 
 **2. Probe: Test Multiple Models**
 
@@ -35,7 +35,7 @@ Trusted evidence, not the English answer, is the ground truth; English is only t
 
 A Parity Scorecard shows failure rates by model, language and domain. Every score traces back to concrete failures, each with its prompt, model response, evidence and reproducible test configuration.
 
-Our second component, **ParityGuard**, is middleware that identifies high-risk multilingual responses, runs additional consistency and evidence checks, and flags or re-grounds unreliable answers. Its effectiveness is measured as the reduction in failures on the same test set.
+**ParityGuard**, our middleware, identifies high-risk multilingual responses, runs additional consistency and evidence checks, and flags or re-grounds unreliable answers. Its effectiveness is measured as the reduction in failures on the same test set.
 
 ## Why GenAI Is Essential
 
@@ -47,8 +47,8 @@ Native-language reviewers validate test samples, and results are presented in pl
 
 ## Feasibility and Impact
 
-The Round 2 prototype focuses on two priority domains, government schemes and public health, across English, Hindi, Tamil, Bengali and Hinglish, and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We will first deliver a smaller validated pilot, then scale towards about 300 questions as API budget allows. Finance and legal rights follow.
+The Round 2 prototype focuses on two priority domains, government schemes and public health, across English, Hindi, Hinglish, Bengali, Telugu and Maithili, and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We will first deliver a smaller validated pilot, then scale towards about 300 questions as API budget allows. Marathi, Punjabi, finance and legal rights follow.
 
-Built with Python, model APIs and Streamlit, BhashaProbe helps developers and policymakers catch language-specific failures before deployment.
+Built with Python, model APIs and Streamlit, BhashaProbe helps developers catch language-specific failures before deployment.
 
 **Our vision: AI safety and reliability should be universal, not English-exclusive.**
