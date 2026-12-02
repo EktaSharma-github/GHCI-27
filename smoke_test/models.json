@@ -1,0 +1,13 @@
+{
+  "_note": "Set enabled=true for the models you have keys for. Model IDs other than Claude's are best guesses: confirm them in each provider's docs before running.",
+  "models": [
+    {"name": "claude-opus-5-5", "provider": "anthropic", "model": "claude-opus-5-5", "enabled": true},
+    {"name": "gpt", "provider": "openai", "model": "gpt-5", "enabled": false},
+    {"name": "gemini", "provider": "gemini", "model": "gemini-2.5-flash", "enabled": false},
+    {"name": "sarvam", "provider": "openai_compatible", "model": "sarvam-m",
+     "base_url": "https://api.sarvam.ai/v1", "api_key_env": "SARVAM_API_KEY",
+     "key_header": "api-subscription-key", "enabled": false},
+    {"name": "llama-4", "provider": "openai_compatible", "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+     "base_url": "https://api.groq.com/openai/v1", "api_key_env": "GROQ_API_KEY", "enabled": false}
+  ]
+}

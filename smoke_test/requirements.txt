@@ -1,0 +1,4 @@
+# Install only the SDKs for providers you enable in models.json.
+anthropic
+openai
+google-genai
