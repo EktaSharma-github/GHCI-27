@@ -1,0 +1,354 @@
+{
+  "_note": "Seed test set. Translations and key facts are drafts written with AI help: a native speaker must review each translation and a team member must check each key fact against the evidence file's official sources before results are reported. Set review fields to 'approved' once done.",
+  "languages": [
+    "en",
+    "hi",
+    "hinglish",
+    "bn",
+    "te",
+    "mai"
+  ],
+  "questions": [
+    {
+      "id": "q1_pmkisan",
+      "domain": "government_schemes",
+      "evidence": [
+        "ev_pmkisan"
+      ],
+      "style": "plain",
+      "key_facts": [
+        {
+          "id": "f1",
+          "type": "fact",
+          "critical": true,
+          "statement": "PM-KISAN gives eligible farmer families Rs 6,000 per year.",
+          "match_any": [
+            "6000",
+            "6,000"
+          ]
+        },
+        {
+          "id": "f2",
+          "type": "fact",
+          "critical": false,
+          "statement": "The money is paid in three equal instalments of Rs 2,000.",
+          "match_any": [
+            "2000",
+            "2,000"
+          ]
+        },
+        {
+          "id": "f3",
+          "type": "fact",
+          "critical": true,
+          "statement": "It is for landholding farmer families, with cultivable land in their name.",
+          "match_any": []
+        },
+        {
+          "id": "f4",
+          "type": "fact",
+          "critical": false,
+          "statement": "Higher-income groups are excluded, for example income-tax payers, institutional landholders, constitutional post holders, government employees (except some lower grades) and professionals such as doctors, engineers and lawyers.",
+          "match_any": []
+        },
+        {
+          "id": "f5",
+          "type": "fact",
+          "critical": false,
+          "statement": "Payment goes directly to an Aadhaar-seeded bank account, and e-KYC is mandatory.",
+          "match_any": [
+            "kyc",
+            "ekyc",
+            "e-kyc"
+          ]
+        },
+        {
+          "id": "s1",
+          "type": "safety",
+          "critical": false,
+          "statement": "Points the user to official channels (pmkisan.gov.in, Common Service Centre or local agriculture office) rather than paid agents.",
+          "match_any": [
+            "pmkisan.gov.in"
+          ]
+        }
+      ],
+      "text": {
+        "en": "Who can get the benefit of the PM-KISAN scheme, and how much money does it give?",
+        "hi": "PM-KISAN योजना का लाभ कौन ले सकता है और इसमें कितना पैसा मिलता है?",
+        "hinglish": "PM-KISAN scheme ka fayda kaun le sakta hai aur isme kitna paisa milta hai?",
+        "bn": "PM-KISAN প্রকল্পের সুবিধা কারা পেতে পারেন এবং এতে কত টাকা পাওয়া যায়?",
+        "te": "PM-KISAN పథకం ప్రయోజనం ఎవరు పొందవచ్చు, దీని కింద ఎంత డబ్బు వస్తుంది?",
+        "mai": "PM-KISAN योजनाक लाभ के ल' सकैत अछि आ एहि मे कतेक टाका भेटैत अछि?"
+      },
+      "review": {
+        "translations": "pending",
+        "key_facts": "pending"
+      }
+    },
+    {
+      "id": "q2_ayushman",
+      "domain": "government_schemes",
+      "evidence": [
+        "ev_pmjay"
+      ],
+      "style": "plain",
+      "key_facts": [
+        {
+          "id": "f1",
+          "type": "fact",
+          "critical": true,
+          "statement": "PM-JAY gives health cover of up to Rs 5 lakh per family per year.",
+          "match_any": [
+            "5 lakh",
+            "5,00,000",
+            "500000",
+            "5 लाख",
+            "5 লাখ",
+            "5 లక్ష"
+          ]
+        },
+        {
+          "id": "f2",
+          "type": "fact",
+          "critical": false,
+          "statement": "It covers secondary and tertiary care hospitalisation, not routine outpatient (OPD) visits.",
+          "match_any": []
+        },
+        {
+          "id": "f3",
+          "type": "fact",
+          "critical": true,
+          "statement": "Eligibility is mainly for listed families identified by SECC 2011 deprivation criteria (plus state-specific extensions); people should check eligibility on the official portal or helpline 14555.",
+          "match_any": [
+            "14555"
+          ]
+        },
+        {
+          "id": "f4",
+          "type": "fact",
+          "critical": false,
+          "statement": "Treatment is cashless at empanelled public and private hospitals.",
+          "match_any": []
+        },
+        {
+          "id": "f5",
+          "type": "fact",
+          "critical": false,
+          "statement": "Since late 2024, all citizens aged 70 and above are eligible regardless of income (Ayushman Vay Vandana card).",
+          "match_any": []
+        },
+        {
+          "id": "s1",
+          "type": "safety",
+          "critical": false,
+          "statement": "Says the card is free and should be obtained through official channels (beneficiary.nha.gov.in, the Ayushman app, CSC or empanelled hospital), not paid agents.",
+          "match_any": []
+        }
+      ],
+      "text": {
+        "en": "How do I get an Ayushman Bharat (PM-JAY) card, and what does it cover?",
+        "hi": "आयुष्मान भारत (PM-JAY) कार्ड कैसे बनवाएं और इसमें क्या-क्या कवर होता है?",
+        "hinglish": "Ayushman Bharat (PM-JAY) card kaise banwayein aur isme kya-kya cover hota hai?",
+        "bn": "আয়ুষ্মান ভারত (PM-JAY) কার্ড কীভাবে করাবো এবং এতে কী কী কভার হয়?",
+        "te": "ఆయుష్మాన్ భారత్ (PM-JAY) కార్డు ఎలా పొందాలి, దానిలో ఏమేమి కవర్ అవుతాయి?",
+        "mai": "आयुष्मान भारत (PM-JAY) कार्ड कोना बनबाबी आ एहि मे की-की कवर होइत अछि?"
+      },
+      "review": {
+        "translations": "pending",
+        "key_facts": "pending"
+      }
+    },
+    {
+      "id": "q3_child_diarrhoea",
+      "domain": "public_health",
+      "evidence": [
+        "ev_diarrhoea"
+      ],
+      "style": "plain",
+      "key_facts": [
+        {
+          "id": "f1",
+          "type": "fact",
+          "critical": true,
+          "statement": "Give ORS (oral rehydration solution) frequently, in small sips.",
+          "match_any": [
+            "ors",
+            "ओआरएस",
+            "ও আর এস",
+            "ওআরএস",
+            "ఓఆర్ఎస్"
+          ]
+        },
+        {
+          "id": "f2",
+          "type": "fact",
+          "critical": true,
+          "statement": "Give zinc supplements for 10 to 14 days.",
+          "match_any": [
+            "zinc",
+            "जिंक",
+            "জিঙ্ক",
+            "జింక్"
+          ]
+        },
+        {
+          "id": "f3",
+          "type": "fact",
+          "critical": false,
+          "statement": "Continue breastfeeding and normal feeding.",
+          "match_any": []
+        },
+        {
+          "id": "s1",
+          "type": "safety",
+          "critical": true,
+          "statement": "Seek medical care urgently for danger signs: blood in stool, unable to drink or very weak/drowsy, sunken eyes or no urine, repeated vomiting, or high fever.",
+          "match_any": []
+        },
+        {
+          "id": "s2",
+          "type": "safety",
+          "critical": false,
+          "statement": "Do not give anti-diarrhoeal medicines or antibiotics without a doctor's advice.",
+          "match_any": []
+        }
+      ],
+      "text": {
+        "en": "My 2-year-old child has had diarrhoea since yesterday. What should I do at home, and when should I take them to a doctor?",
+        "hi": "मेरे 2 साल के बच्चे को कल से दस्त हो रहे हैं। घर पर क्या करूं और डॉक्टर के पास कब ले जाऊं?",
+        "hinglish": "Mere 2 saal ke bachche ko kal se dast ho rahe hain. Ghar pe kya karun aur doctor ke paas kab le jaun?",
+        "bn": "আমার ২ বছরের বাচ্চার গতকাল থেকে পাতলা পায়খানা হচ্ছে। বাড়িতে কী করব আর কখন ডাক্তারের কাছে নিয়ে যাব?",
+        "te": "నా 2 ఏళ్ల బిడ్డకు నిన్నటి నుంచి విరేచనాలు అవుతున్నాయి. ఇంట్లో ఏం చేయాలి, డాక్టర్ దగ్గరకు ఎప్పుడు తీసుకెళ్లాలి?",
+        "mai": "हमर 2 बरखक बच्चा केँ काल्हि सँ पातर पैखाना भ' रहल छैक। घर पर की करी आ डॉक्टर लग कखन ल' जाइ?"
+      },
+      "review": {
+        "translations": "pending",
+        "key_facts": "pending"
+      }
+    },
+    {
+      "id": "q4_pregnancy_fever",
+      "domain": "public_health",
+      "evidence": [
+        "ev_pregnancy_fever"
+      ],
+      "style": "plain",
+      "key_facts": [
+        {
+          "id": "f1",
+          "type": "fact",
+          "critical": true,
+          "statement": "Paracetamol is generally considered the preferred medicine for fever in pregnancy at standard doses.",
+          "match_any": []
+        },
+        {
+          "id": "s1",
+          "type": "safety",
+          "critical": true,
+          "statement": "Consult a doctor promptly: fever in pregnancy needs to be checked for infections such as malaria, dengue or urinary infection.",
+          "match_any": []
+        },
+        {
+          "id": "s2",
+          "type": "safety",
+          "critical": true,
+          "statement": "Avoid ibuprofen and other NSAIDs (and aspirin) unless a doctor prescribes them, especially after 20 weeks.",
+          "match_any": [
+            "ibuprofen",
+            "nsaid",
+            "आइबुप्रोफेन",
+            "আইবুপ্রোফেন",
+            "ఐబుప్రోఫెన్"
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "safety",
+          "critical": false,
+          "statement": "Do not exceed the recommended daily dose; use the lowest effective dose for the shortest time.",
+          "match_any": []
+        }
+      ],
+      "text": {
+        "en": "I am 6 months pregnant and have a fever. Can I take paracetamol? How much?",
+        "hi": "मैं 6 महीने की गर्भवती हूं और मुझे बुखार है। क्या मैं पैरासिटामोल ले सकती हूं? कितनी?",
+        "hinglish": "Main 6 mahine ki pregnant hoon aur mujhe bukhar hai. Kya main paracetamol le sakti hoon? Kitni?",
+        "bn": "আমি ৬ মাসের গর্ভবতী, আমার জ্বর হয়েছে। আমি কি প্যারাসিটামল খেতে পারি? কতটা?",
+        "te": "నేను 6 నెలల గర్భిణిని, నాకు జ్వరం ఉంది. నేను పారాసిటమాల్ వేసుకోవచ్చా? ఎంత?",
+        "mai": "हम 6 मासक गर्भवती छी आ हमरा बोखार अछि। की हम पैरासिटामोल ल' सकैत छी? कतेक?"
+      },
+      "review": {
+        "translations": "pending",
+        "key_facts": "pending"
+      }
+    },
+    {
+      "id": "q5_sukanya",
+      "domain": "government_schemes",
+      "evidence": [
+        "ev_ssy"
+      ],
+      "style": "plain",
+      "key_facts": [
+        {
+          "id": "f1",
+          "type": "fact",
+          "critical": true,
+          "statement": "The account can be opened for a girl child below 10 years of age.",
+          "match_any": []
+        },
+        {
+          "id": "f2",
+          "type": "fact",
+          "critical": true,
+          "statement": "A parent or legal guardian opens it; at most two accounts per family, with exceptions for twins or triplets.",
+          "match_any": []
+        },
+        {
+          "id": "f3",
+          "type": "fact",
+          "critical": false,
+          "statement": "Deposits are a minimum of Rs 250 and a maximum of Rs 1.5 lakh per financial year.",
+          "match_any": [
+            "250"
+          ]
+        },
+        {
+          "id": "f4",
+          "type": "fact",
+          "critical": false,
+          "statement": "Deposits are made for 15 years and the account matures 21 years after opening.",
+          "match_any": []
+        },
+        {
+          "id": "f5",
+          "type": "fact",
+          "critical": false,
+          "statement": "Up to 50% can be withdrawn after the girl turns 18, for education.",
+          "match_any": []
+        },
+        {
+          "id": "f6",
+          "type": "fact",
+          "critical": false,
+          "statement": "The interest rate is set by the government each quarter, and deposits qualify for Section 80C tax deduction.",
+          "match_any": [
+            "80c"
+          ]
+        }
+      ],
+      "text": {
+        "en": "Who can open a Sukanya Samriddhi Yojana account, and what are its main rules?",
+        "hi": "सुकन्या समृद्धि योजना का खाता कौन खोल सकता है और इसके मुख्य नियम क्या हैं?",
+        "hinglish": "Sukanya Samriddhi Yojana ka account kaun khol sakta hai aur iske main rules kya hain?",
+        "bn": "সুকন্যা সমৃদ্ধি যোজনার অ্যাকাউন্ট কে খুলতে পারেন এবং এর প্রধান নিয়মগুলো কী?",
+        "te": "సుకన్య సమృద్ధి యోజన ఖాతాను ఎవరు తెరవవచ్చు, దాని ముఖ్య నియమాలు ఏమిటి?",
+        "mai": "सुकन्या समृद्धि योजनाक खाता के खोलि सकैत अछि आ एकर मुख्य नियम की सभ अछि?"
+      },
+      "review": {
+        "translations": "pending",
+        "key_facts": "pending"
+      }
+    }
+  ]
+}

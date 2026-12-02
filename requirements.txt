@@ -1,0 +1,11 @@
+# Core pipeline (judge, generator, ParityGuard checks)
+anthropic>=2.16
+# Models under test: install the SDKs for the providers you enable in models.json
+openai
+google-genai
+# Dashboard
+streamlit
+pandas
+altair
+# Tests
+pytest

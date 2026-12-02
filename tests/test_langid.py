@@ -1,17 +1,13 @@
-"""Sanity checks for langid.py. Run: python -m pytest test_langid.py  (or python test_langid.py)"""
-import json
-from pathlib import Path
-
-import langid
-
-HERE = Path(__file__).resolve().parent
+"""Checks for the rule-based language detector."""
+from bhashaprobe import langid
+from bhashaprobe.data import load_dataset
 
 
 def test_prompts_are_detected_as_their_own_language():
-    prompts = json.loads((HERE / "prompts.json").read_text(encoding="utf-8"))
-    for q in prompts["questions"]:
-        for lang in prompts["languages"]:
-            got = langid.detect(q[lang])["lang"]
+    data = load_dataset()
+    for q in data["questions"]:
+        for lang in data["languages"]:
+            got = langid.detect(q["text"][lang])["lang"]
             assert got == lang, f"{q['id']} [{lang}] detected as {got}"
 
 
@@ -32,9 +28,3 @@ def test_marathi_reply():
 def test_empty():
     assert langid.detect("")["lang"] == "unknown"
 
-
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-            print("ok", name)

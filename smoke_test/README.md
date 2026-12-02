@@ -9,16 +9,16 @@ This test checks only the reply language. It does not check facts or safety; tha
 | File | What it is |
 |---|---|
 | `prompts.json` | 5 high-stakes questions (government schemes, public health) × 6 languages. **The translations are drafts: have a native speaker check each one.** |
-| `models.json` | The models to test. Turn on the ones you have keys for, and confirm each model ID in its provider's docs. |
-| `langid.py` | Rule-based language detection: script first, then marker words to separate Hindi, Maithili and Marathi, and English from Hinglish. |
+| `../models.json` | The models to test (shared with the main pipeline). Turn on the ones you have keys for, and confirm each model ID in its provider's docs. |
+| `../bhashaprobe/langid.py` | Rule-based language detection: script first, then marker words to separate Hindi, Maithili and Marathi, and English from Hinglish. |
 | `run_smoke_test.py` | Sends every prompt to every enabled model, saves the raw replies, and prints a table. |
-| `test_langid.py` | Checks for the detector. |
+| `../tests/test_langid.py` | Checks for the detector. |
 
 ## Run it
 
 ```bash
-pip install -r requirements.txt          # or only the SDKs you need
-python test_langid.py                    # detector checks
+pip install -r ../requirements.txt
+python -m pytest ../tests/test_langid.py # detector checks
 python run_smoke_test.py --dry-run       # checks the pipeline with canned replies, no API calls
 
 export ANTHROPIC_API_KEY=...             # plus OPENAI_API_KEY, GEMINI_API_KEY, SARVAM_API_KEY, GROQ_API_KEY as needed
@@ -31,7 +31,7 @@ python run_smoke_test.py --judge         # adds an LLM second opinion on each re
 
 ## Output
 
-Results go in `results/`, which git ignores:
+Results go in `smoke_test/results/`, which git ignores:
 - `run-*.jsonl`: one line per call, with the prompt, full reply, stop reason, detected language and (with `--judge`) the judge's verdict and reason.
 - `summary-*.csv`: one row per model and language.
 - A table printed to the screen:

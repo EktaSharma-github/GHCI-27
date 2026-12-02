@@ -27,7 +27,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
-import langid
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from bhashaprobe import langid  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 LANG_NAMES = {
@@ -248,7 +249,7 @@ def print_table(cells, models, langs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prompts", default=HERE / "prompts.json", type=Path)
-    ap.add_argument("--config", default=HERE / "models.json", type=Path)
+    ap.add_argument("--config", default=HERE.parent / "models.json", type=Path)
     ap.add_argument("--models", nargs="*", help="model names from models.json (default: all enabled)")
     ap.add_argument("--langs", nargs="*", help="language codes (default: all in prompts.json)")
     ap.add_argument("--judge", action="store_true", help=f"also classify language with {JUDGE_MODEL}")
