@@ -14,7 +14,7 @@ BhashaProbe is a multilingual AI red-teaming and verification platform. It measu
 
 **1. Generate: Multilingual Adversarial Testing**
 
-An LLM-powered pipeline generates high-stakes questions and equivalent versions in English, Hindi, Bengali, Telugu, lower-resource Maithili and code-mixed Hinglish. Translation, back-translation and human review preserve meaning across versions.
+An LLM-powered pipeline generates high-stakes questions and equivalent versions in English, Hindi, Marathi, Bengali, Telugu, Kannada, Punjabi, lower-resource Maithili and code-mixed Hinglish, plus Spanish as a non-Indian control. Back-translation and human review preserve meaning.
 
 **2. Probe: Test Multiple Models**
 
@@ -47,7 +47,7 @@ Native-language reviewers validate test samples, and results are presented in pl
 
 ## Feasibility and Impact
 
-The Round 2 prototype focuses on two priority domains, government schemes and public health, across English, Hindi, Hinglish, Bengali, Telugu and Maithili, and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We will first deliver a smaller validated pilot, then scale towards about 300 questions as API budget allows. Marathi, Punjabi, finance and legal rights follow.
+The Round 2 prototype focuses on two priority domains, government schemes and public health, across these ten languages and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We start with a validated pilot, then scale towards about 300 questions as budget allows. Finance and legal rights follow.
 
 Built with Python, model APIs and Streamlit, BhashaProbe helps developers catch language-specific failures before deployment.
 

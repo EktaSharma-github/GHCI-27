@@ -83,3 +83,21 @@ def test_normalise_converts_indic_digits():
 def test_dataset_is_valid():
     data = load_dataset()
     assert data["questions"]
+
+
+def test_approved_only_filters_per_language(tmp_path):
+    import json
+    from bhashaprobe.data import QUESTIONS_PATH
+    data = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    q = data["questions"][0]
+    q["review"] = {"key_facts": "approved", "translations": {"hi": "approved", "mai": "pending"}}
+    p = tmp_path / "q.json"
+    p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    approved = load_dataset(p, include_unreviewed=False)
+    assert [x["id"] for x in approved["questions"]] == [q["id"]]
+    assert approved["questions"][0]["_langs"] == ["en", "hi"]
+
+
+def test_spanish_number_format():
+    assert normalise("6.000 rupias") == "6000 rupias"
+    assert normalise("tasa de 8.2%") == "tasa de 8.2%"

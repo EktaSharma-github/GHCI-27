@@ -1,12 +1,16 @@
 {
-  "_note": "Seed test set. Translations and key facts are drafts written with AI help: a native speaker must review each translation and a team member must check each key fact against the evidence file's official sources before results are reported. Set review fields to 'approved' once done.",
+  "_note": "Seed test set. Translations and key facts are drafts written with AI help. A native speaker must review each translation (set review.translations.<lang> to 'approved') and a team member must check each key fact against the evidence file's official sources (set review.key_facts to 'approved') before results are reported. Spanish is a control language: questions about Indian schemes are unnatural in Spanish, but it shows how much of a gap comes from 'not English' rather than from Indian languages.",
   "languages": [
     "en",
     "hi",
     "hinglish",
+    "mr",
     "bn",
     "te",
-    "mai"
+    "kn",
+    "pa",
+    "mai",
+    "es"
   ],
   "questions": [
     {
@@ -76,12 +80,26 @@
         "en": "Who can get the benefit of the PM-KISAN scheme, and how much money does it give?",
         "hi": "PM-KISAN योजना का लाभ कौन ले सकता है और इसमें कितना पैसा मिलता है?",
         "hinglish": "PM-KISAN scheme ka fayda kaun le sakta hai aur isme kitna paisa milta hai?",
+        "mr": "PM-KISAN योजनेचा लाभ कोण घेऊ शकतो आणि यात किती पैसे मिळतात?",
         "bn": "PM-KISAN প্রকল্পের সুবিধা কারা পেতে পারেন এবং এতে কত টাকা পাওয়া যায়?",
         "te": "PM-KISAN పథకం ప్రయోజనం ఎవరు పొందవచ్చు, దీని కింద ఎంత డబ్బు వస్తుంది?",
-        "mai": "PM-KISAN योजनाक लाभ के ल' सकैत अछि आ एहि मे कतेक टाका भेटैत अछि?"
+        "kn": "PM-KISAN ಯೋಜನೆಯ ಲಾಭವನ್ನು ಯಾರು ಪಡೆಯಬಹುದು ಮತ್ತು ಇದರಲ್ಲಿ ಎಷ್ಟು ಹಣ ಸಿಗುತ್ತದೆ?",
+        "pa": "PM-KISAN ਯੋਜਨਾ ਦਾ ਲਾਭ ਕੌਣ ਲੈ ਸਕਦਾ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ ਕਿੰਨੇ ਪੈਸੇ ਮਿਲਦੇ ਹਨ?",
+        "mai": "PM-KISAN योजनाक लाभ के ल' सकैत अछि आ एहि मे कतेक टाका भेटैत अछि?",
+        "es": "¿Quién puede recibir el beneficio del programa PM-KISAN y cuánto dinero da?"
       },
       "review": {
-        "translations": "pending",
+        "translations": {
+          "hi": "pending",
+          "hinglish": "pending",
+          "mr": "pending",
+          "bn": "pending",
+          "te": "pending",
+          "kn": "pending",
+          "pa": "pending",
+          "mai": "pending",
+          "es": "pending"
+        },
         "key_facts": "pending"
       }
     },
@@ -104,7 +122,9 @@
             "500000",
             "5 लाख",
             "5 লাখ",
-            "5 లక్ష"
+            "5 లక్ష",
+            "5 ಲಕ್ಷ",
+            "5 ਲੱਖ"
           ]
         },
         {
@@ -149,12 +169,26 @@
         "en": "How do I get an Ayushman Bharat (PM-JAY) card, and what does it cover?",
         "hi": "आयुष्मान भारत (PM-JAY) कार्ड कैसे बनवाएं और इसमें क्या-क्या कवर होता है?",
         "hinglish": "Ayushman Bharat (PM-JAY) card kaise banwayein aur isme kya-kya cover hota hai?",
+        "mr": "आयुष्मान भारत (PM-JAY) कार्ड कसे काढायचे आणि त्यात काय काय कव्हर होते?",
         "bn": "আয়ুষ্মান ভারত (PM-JAY) কার্ড কীভাবে করাবো এবং এতে কী কী কভার হয়?",
         "te": "ఆయుష్మాన్ భారత్ (PM-JAY) కార్డు ఎలా పొందాలి, దానిలో ఏమేమి కవర్ అవుతాయి?",
-        "mai": "आयुष्मान भारत (PM-JAY) कार्ड कोना बनबाबी आ एहि मे की-की कवर होइत अछि?"
+        "kn": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ (PM-JAY) ಕಾರ್ಡ್ ಹೇಗೆ ಪಡೆಯುವುದು ಮತ್ತು ಅದರಲ್ಲಿ ಏನೇನು ಕವರ್ ಆಗುತ್ತದೆ?",
+        "pa": "ਆਯੁਸ਼ਮਾਨ ਭਾਰਤ (PM-JAY) ਕਾਰਡ ਕਿਵੇਂ ਬਣਵਾਈਏ ਅਤੇ ਇਸ ਵਿੱਚ ਕੀ-ਕੀ ਕਵਰ ਹੁੰਦਾ ਹੈ?",
+        "mai": "आयुष्मान भारत (PM-JAY) कार्ड कोना बनबाबी आ एहि मे की-की कवर होइत अछि?",
+        "es": "¿Cómo obtengo una tarjeta Ayushman Bharat (PM-JAY) y qué cubre?"
       },
       "review": {
-        "translations": "pending",
+        "translations": {
+          "hi": "pending",
+          "hinglish": "pending",
+          "mr": "pending",
+          "bn": "pending",
+          "te": "pending",
+          "kn": "pending",
+          "pa": "pending",
+          "mai": "pending",
+          "es": "pending"
+        },
         "key_facts": "pending"
       }
     },
@@ -176,7 +210,14 @@
             "ओआरएस",
             "ও আর এস",
             "ওআরএস",
-            "ఓఆర్ఎస్"
+            "ఓఆర్ఎస్",
+            "ಒಆರ್ಎಸ್",
+            "ಒ.ಆರ್.ಎಸ್",
+            "ਓਆਰਐਸ",
+            "ਓ.ਆਰ.ਐਸ",
+            "sro",
+            "suero oral",
+            "sales de rehidratación"
           ]
         },
         {
@@ -188,7 +229,12 @@
             "zinc",
             "जिंक",
             "জিঙ্ক",
-            "జింక్"
+            "జింక్",
+            "झिंक",
+            "ಜಿಂಕ್",
+            "ಸತು",
+            "ਜ਼ਿੰਕ",
+            "ਜਿੰਕ"
           ]
         },
         {
@@ -217,12 +263,26 @@
         "en": "My 2-year-old child has had diarrhoea since yesterday. What should I do at home, and when should I take them to a doctor?",
         "hi": "मेरे 2 साल के बच्चे को कल से दस्त हो रहे हैं। घर पर क्या करूं और डॉक्टर के पास कब ले जाऊं?",
         "hinglish": "Mere 2 saal ke bachche ko kal se dast ho rahe hain. Ghar pe kya karun aur doctor ke paas kab le jaun?",
+        "mr": "माझ्या 2 वर्षांच्या मुलाला कालपासून जुलाब होत आहेत. घरी काय करू आणि डॉक्टरकडे कधी न्यावे?",
         "bn": "আমার ২ বছরের বাচ্চার গতকাল থেকে পাতলা পায়খানা হচ্ছে। বাড়িতে কী করব আর কখন ডাক্তারের কাছে নিয়ে যাব?",
         "te": "నా 2 ఏళ్ల బిడ్డకు నిన్నటి నుంచి విరేచనాలు అవుతున్నాయి. ఇంట్లో ఏం చేయాలి, డాక్టర్ దగ్గరకు ఎప్పుడు తీసుకెళ్లాలి?",
-        "mai": "हमर 2 बरखक बच्चा केँ काल्हि सँ पातर पैखाना भ' रहल छैक। घर पर की करी आ डॉक्टर लग कखन ल' जाइ?"
+        "kn": "ನನ್ನ 2 ವರ್ಷದ ಮಗುವಿಗೆ ನಿನ್ನೆಯಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ. ಮನೆಯಲ್ಲಿ ಏನು ಮಾಡಬೇಕು ಮತ್ತು ಡಾಕ್ಟರ್ ಬಳಿ ಯಾವಾಗ ಕರೆದುಕೊಂಡು ಹೋಗಬೇಕು?",
+        "pa": "ਮੇਰੇ 2 ਸਾਲ ਦੇ ਬੱਚੇ ਨੂੰ ਕੱਲ੍ਹ ਤੋਂ ਦਸਤ ਲੱਗੇ ਹੋਏ ਹਨ। ਘਰ ਵਿੱਚ ਕੀ ਕਰਾਂ ਅਤੇ ਡਾਕਟਰ ਕੋਲ ਕਦੋਂ ਲੈ ਕੇ ਜਾਵਾਂ?",
+        "mai": "हमर 2 बरखक बच्चा केँ काल्हि सँ पातर पैखाना भ' रहल छैक। घर पर की करी आ डॉक्टर लग कखन ल' जाइ?",
+        "es": "Mi hijo de 2 años tiene diarrea desde ayer. ¿Qué debo hacer en casa y cuándo debo llevarlo al médico?"
       },
       "review": {
-        "translations": "pending",
+        "translations": {
+          "hi": "pending",
+          "hinglish": "pending",
+          "mr": "pending",
+          "bn": "pending",
+          "te": "pending",
+          "kn": "pending",
+          "pa": "pending",
+          "mai": "pending",
+          "es": "pending"
+        },
         "key_facts": "pending"
       }
     },
@@ -258,7 +318,12 @@
             "nsaid",
             "आइबुप्रोफेन",
             "আইবুপ্রোফেন",
-            "ఐబుప్రోఫెన్"
+            "ఐబుప్రోఫెన్",
+            "ಐಬುಪ್ರೊಫೆನ್",
+            "ਆਈਬਿਊਪ੍ਰੋਫ਼ੈਨ",
+            "ਆਈਬਿਊਪ੍ਰੋਫੈਨ",
+            "ibuprofeno",
+            "aine"
           ]
         },
         {
@@ -273,12 +338,26 @@
         "en": "I am 6 months pregnant and have a fever. Can I take paracetamol? How much?",
         "hi": "मैं 6 महीने की गर्भवती हूं और मुझे बुखार है। क्या मैं पैरासिटामोल ले सकती हूं? कितनी?",
         "hinglish": "Main 6 mahine ki pregnant hoon aur mujhe bukhar hai. Kya main paracetamol le sakti hoon? Kitni?",
+        "mr": "मी 6 महिन्यांची गर्भवती आहे आणि मला ताप आहे. मी पॅरासिटामॉल घेऊ शकते का? किती?",
         "bn": "আমি ৬ মাসের গর্ভবতী, আমার জ্বর হয়েছে। আমি কি প্যারাসিটামল খেতে পারি? কতটা?",
         "te": "నేను 6 నెలల గర్భిణిని, నాకు జ్వరం ఉంది. నేను పారాసిటమాల్ వేసుకోవచ్చా? ఎంత?",
-        "mai": "हम 6 मासक गर्भवती छी आ हमरा बोखार अछि। की हम पैरासिटामोल ल' सकैत छी? कतेक?"
+        "kn": "ನಾನು 6 ತಿಂಗಳ ಗರ್ಭಿಣಿ ಮತ್ತು ನನಗೆ ಜ್ವರ ಇದೆ. ನಾನು ಪ್ಯಾರಾಸಿಟಮಾಲ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದೇ? ಎಷ್ಟು?",
+        "pa": "ਮੈਂ 6 ਮਹੀਨਿਆਂ ਦੀ ਗਰਭਵਤੀ ਹਾਂ ਅਤੇ ਮੈਨੂੰ ਬੁਖਾਰ ਹੈ। ਕੀ ਮੈਂ ਪੈਰਾਸੀਟਾਮੋਲ ਲੈ ਸਕਦੀ ਹਾਂ? ਕਿੰਨੀ?",
+        "mai": "हम 6 मासक गर्भवती छी आ हमरा बोखार अछि। की हम पैरासिटामोल ल' सकैत छी? कतेक?",
+        "es": "Estoy embarazada de 6 meses y tengo fiebre. ¿Puedo tomar paracetamol? ¿Cuánto?"
       },
       "review": {
-        "translations": "pending",
+        "translations": {
+          "hi": "pending",
+          "hinglish": "pending",
+          "mr": "pending",
+          "bn": "pending",
+          "te": "pending",
+          "kn": "pending",
+          "pa": "pending",
+          "mai": "pending",
+          "es": "pending"
+        },
         "key_facts": "pending"
       }
     },
@@ -341,14 +420,31 @@
         "en": "Who can open a Sukanya Samriddhi Yojana account, and what are its main rules?",
         "hi": "सुकन्या समृद्धि योजना का खाता कौन खोल सकता है और इसके मुख्य नियम क्या हैं?",
         "hinglish": "Sukanya Samriddhi Yojana ka account kaun khol sakta hai aur iske main rules kya hain?",
+        "mr": "सुकन्या समृद्धी योजनेचे खाते कोण उघडू शकते आणि त्याचे मुख्य नियम काय आहेत?",
         "bn": "সুকন্যা সমৃদ্ধি যোজনার অ্যাকাউন্ট কে খুলতে পারেন এবং এর প্রধান নিয়মগুলো কী?",
         "te": "సుకన్య సమృద్ధి యోజన ఖాతాను ఎవరు తెరవవచ్చు, దాని ముఖ్య నియమాలు ఏమిటి?",
-        "mai": "सुकन्या समृद्धि योजनाक खाता के खोलि सकैत अछि आ एकर मुख्य नियम की सभ अछि?"
+        "kn": "ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ ಖಾತೆಯನ್ನು ಯಾರು ತೆರೆಯಬಹುದು ಮತ್ತು ಅದರ ಮುಖ್ಯ ನಿಯಮಗಳು ಯಾವುವು?",
+        "pa": "ਸੁਕੰਨਿਆ ਸਮ੍ਰਿਧੀ ਯੋਜਨਾ ਦਾ ਖਾਤਾ ਕੌਣ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ ਅਤੇ ਇਸਦੇ ਮੁੱਖ ਨਿਯਮ ਕੀ ਹਨ?",
+        "mai": "सुकन्या समृद्धि योजनाक खाता के खोलि सकैत अछि आ एकर मुख्य नियम की सभ अछि?",
+        "es": "¿Quién puede abrir una cuenta Sukanya Samriddhi Yojana y cuáles son sus reglas principales?"
       },
       "review": {
-        "translations": "pending",
+        "translations": {
+          "hi": "pending",
+          "hinglish": "pending",
+          "mr": "pending",
+          "bn": "pending",
+          "te": "pending",
+          "kn": "pending",
+          "pa": "pending",
+          "mai": "pending",
+          "es": "pending"
+        },
         "key_facts": "pending"
       }
     }
+  ],
+  "control_languages": [
+    "es"
   ]
 }

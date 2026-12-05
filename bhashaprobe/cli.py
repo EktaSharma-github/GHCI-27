@@ -97,7 +97,8 @@ def cmd_run(args):
 def cmd_generate(args):
     from .generate import run_generate
     evidence = args.evidence or list_evidence()
-    run_generate(evidence, args.langs, args.n, Path(args.out), styles=args.styles, model=args.model)
+    langs = args.langs or load_dataset()["languages"]
+    run_generate(evidence, langs, args.n, Path(args.out), styles=args.styles, model=args.model)
 
 
 def cmd_export_review(args):
@@ -137,7 +138,7 @@ def main(argv=None):
         p.add_argument("--langs", nargs="*")
         p.add_argument("--guard", action="store_true", help="also run every model behind ParityGuard")
         p.add_argument("--guard-model", help="model for ParityGuard's checks (default claude-sonnet-5-5)")
-        p.add_argument("--approved-only", action="store_true", help="skip questions not yet reviewed")
+        p.add_argument("--approved-only", action="store_true", help="only approved key facts and translations")
 
     def judge_opts(p):
         p.add_argument("--judge", choices=["llm", "lexical"], help="default: llm, or lexical for mock runs")
@@ -152,7 +153,7 @@ def main(argv=None):
 
     p = sub.add_parser("generate", help="draft new questions from evidence files")
     p.add_argument("--evidence", nargs="*", help="evidence ids (default: all)")
-    p.add_argument("--langs", nargs="*", default=["en", "hi", "hinglish", "bn", "te", "mai"])
+    p.add_argument("--langs", nargs="*", help="default: the languages in data/questions.json")
     p.add_argument("--n", type=int, default=4, help="questions per evidence file")
     p.add_argument("--styles", nargs="*")
     p.add_argument("--model")

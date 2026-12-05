@@ -75,6 +75,9 @@ LANG_INSTRUCTIONS = {
                 "the way people type on WhatsApp.",
     "mai": "Maithili (not Hindi): use Maithili verb forms and function words such as अछि, छी, सकैत, "
            "एहि, केँ, सँ.",
+    "mr": "Marathi (not Hindi): use Marathi grammar and words such as आहे, आणि, कसे, किती.",
+    "pa": "Punjabi in Gurmukhi script.",
+    "es": "Neutral Spanish. Keep Indian scheme names (PM-KISAN, Ayushman Bharat) as they are.",
 }
 
 

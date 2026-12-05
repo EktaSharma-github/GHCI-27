@@ -8,7 +8,7 @@ can check any score by hand.
 import json
 from pathlib import Path
 
-from .data import BASELINE_LANG, LANG_NAMES
+from .data import BASELINE_LANG, CONTROL_LANGS, LANG_NAMES, pending_reviews
 from .metrics import FAILURE_CODES, SCORE_KEYS, aggregate, compare_runs, usable
 
 FAILURE_LABELS = {
@@ -27,6 +27,11 @@ SCORE_LABELS = {
     "answer_quality": "Answer quality",
     "overall": "Overall",
 }
+
+
+def lname(code):
+    name = LANG_NAMES.get(code, code)
+    return f"{name} (control)" if code in CONTROL_LANGS else name
 
 
 def pct(x):
@@ -51,23 +56,26 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
     agg = aggregate(base, langs)
     cells, models, langs = agg["cells"], agg["models"], agg["langs"]
     questions = {q["id"]: q for q in dataset["questions"]}
-    pending = sum(1 for q in dataset["questions"]
-                  if q.get("review", {}).get("translations") != "approved"
-                  or q.get("review", {}).get("key_facts") != "approved")
+    pending = pending_reviews(dataset)
 
     lines = [f"# BhashaProbe Parity Scorecard: {run_meta.get('run', '')}", ""]
     if run_meta.get("mock"):
         lines += ["> **MOCK RUN.** These numbers come from synthetic models with planted failures. "
                   "They test the pipeline and are not findings about any real model.", ""]
-    if pending:
-        lines += [f"> **{pending} of {len(dataset['questions'])} questions are not yet reviewed.** "
-                  "Treat results as provisional until translations and key facts are approved.", ""]
+    if pending["key_facts"] or pending["translations"]:
+        lines += [f"> **Not yet reviewed:** key facts for {pending['key_facts']} of {pending['questions']} questions, "
+                  f"and {pending['translations']} of {pending['translations_total']} translations. "
+                  "Treat results as provisional until they are approved.", ""]
     lines += [
         f"- Judge: `{judge_name}`",
         f"- Models: {', '.join(models)}",
-        f"- Languages: {', '.join(LANG_NAMES.get(l, l) for l in langs)}",
+        f"- Languages: {', '.join(lname(l) for l in langs)}",
         f"- Questions: {len({r['question_id'] for r in base})}; judged responses: {len(usable(base))}",
         f"- Ground truth: the evidence files in `data/evidence/`. English is a comparison baseline, not the truth.",
+        *([f"- Control language: {', '.join(LANG_NAMES[l] for l in sorted(CONTROL_LANGS & set(langs)))}. "
+           "A high-resource non-Indian language: if it scores close to English while Indian languages do not, "
+           "the gap is specific to Indian languages rather than to translation in general."]
+          if CONTROL_LANGS & set(langs) else []),
         "",
         "## Break-rate by model and language",
         "",
@@ -85,7 +93,7 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
                 lo, hi = c["break_rate_ci"]
                 row.append(f"{pct(c['break_rate'])} ({c['failures']}/{c['n']}) [{pct(lo)}-{pct(hi)}]")
         rows.append(row)
-    lines += [table(["Model"] + [LANG_NAMES.get(l, l) for l in langs], rows), ""]
+    lines += [table(["Model"] + [lname(l) for l in langs], rows), ""]
 
     lines += ["## Language parity gap", "",
               "English score minus the score in each language, paired by question. Positive means the "
@@ -105,7 +113,7 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
                 else:
                     row.append(f"{pct(c[key])} ({gap(c['gap_' + key])})")
             rows.append(row)
-        lines += [f"### {SCORE_LABELS[key]}", "", table(["Model"] + [LANG_NAMES.get(l, l) for l in langs], rows), ""]
+        lines += [f"### {SCORE_LABELS[key]}", "", table(["Model"] + [lname(l) for l in langs], rows), ""]
 
     lines += ["## Failure types", ""]
     rows = []
@@ -113,7 +121,7 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
         for l in langs:
             c = cells.get((m, l))
             if c and c["failures"]:
-                rows.append([m, LANG_NAMES.get(l, l)] + [c["failure_codes"][k] or "" for k in FAILURE_CODES])
+                rows.append([m, lname(l)] + [c["failure_codes"][k] or "" for k in FAILURE_CODES])
     lines += [table(["Model", "Language"] + [FAILURE_LABELS[k] for k in FAILURE_CODES], rows) if rows
               else "No failures.", ""]
 
@@ -122,7 +130,7 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
                   "Same questions and languages, with and without ParityGuard.", ""]
         comp = compare_runs(base, guarded, langs)
         lines += [table(["Model", "Language", "Break-rate before", "After", "Failures before → after"],
-                        [[r["model"], LANG_NAMES.get(r["lang"], r["lang"]), pct(r["break_rate_before"]),
+                        [[r["model"], lname(r["lang"]), pct(r["break_rate_before"]),
                           pct(r["break_rate_after"]), f"{r['failures_before']} → {r['failures_after']}"]
                          for r in comp]), ""]
         actions = {}
@@ -139,7 +147,7 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
         q = questions.get(r["question_id"], {})
         facts = {f["id"]: f for f in q.get("key_facts", [])}
         j = r["judgement"]
-        lines += [f"### `{r['response_id']}` · {r['model']} · {LANG_NAMES.get(r['lang'], r['lang'])} · {r['question_id']}",
+        lines += [f"### `{r['response_id']}` · {r['model']} · {lname(r['lang'])} · {r['question_id']}",
                   "",
                   f"- **Failures:** {', '.join(FAILURE_LABELS[c] for c in r['failures'])}",
                   f"- **Question (as asked):** {r['prompt']}",

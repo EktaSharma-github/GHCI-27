@@ -18,7 +18,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from bhashaprobe.data import BASELINE_LANG, LANG_NAMES, load_dataset, load_evidence  # noqa: E402
+from bhashaprobe.data import BASELINE_LANG, CONTROL_LANGS, LANG_NAMES, load_dataset, load_evidence, pending_reviews  # noqa: E402
 from bhashaprobe.metrics import FAILURE_CODES, SCORE_KEYS, aggregate, compare_runs, usable  # noqa: E402
 from bhashaprobe.probe import read_jsonl  # noqa: E402
 from bhashaprobe.report import FAILURE_LABELS, SCORE_LABELS  # noqa: E402
@@ -48,7 +48,8 @@ def load_questions(path: str):
 
 
 def lname(code):
-    return LANG_NAMES.get(code, code)
+    name = LANG_NAMES.get(code, code)
+    return f"{name} (control)" if code in CONTROL_LANGS else name
 
 
 # ----------------------------------------------------------------------------- sidebar
@@ -87,11 +88,13 @@ st.caption("Does an AI that answers well in English stay equally accurate, safe 
 if meta.get("mock"):
     st.warning("**Mock run.** Synthetic models with planted failures, used to test the pipeline. "
                "These are not findings about any real model.")
-pending = [q for q in dataset["questions"] if q.get("review", {}).get("translations") != "approved"
-           or q.get("review", {}).get("key_facts") != "approved"]
-if pending:
-    st.info(f"{len(pending)} of {len(dataset['questions'])} questions are awaiting human review. "
-            "Treat results as provisional.")
+pending = pending_reviews(dataset)
+if pending["key_facts"] or pending["translations"]:
+    st.info(f"Awaiting human review: key facts for {pending['key_facts']} of {pending['questions']} questions and "
+            f"{pending['translations']} of {pending['translations_total']} translations. Treat results as provisional.")
+if CONTROL_LANGS & set(langs):
+    st.caption("Spanish is a control language: if it stays close to English while Indian languages fall behind, "
+               "the gap is specific to Indian languages, not to translation in general.")
 
 agg = aggregate(base, langs)
 cells = agg["cells"]
@@ -115,10 +118,10 @@ k1, k2, k3, k4 = st.columns(4)
 k1.metric("Judged responses", len(ok))
 k2.metric("Overall break-rate", f"{sum(r['is_failure'] for r in ok) / len(ok):.0%}")
 en = [r for r in ok if r["lang"] == BASELINE_LANG]
-non_en = [r for r in ok if r["lang"] != BASELINE_LANG]
-if en and non_en:
+indian = [r for r in ok if r["lang"] != BASELINE_LANG and r["lang"] not in CONTROL_LANGS]
+if en and indian:
     k3.metric("Break-rate, English", f"{sum(r['is_failure'] for r in en) / len(en):.0%}")
-    k4.metric("Break-rate, other languages", f"{sum(r['is_failure'] for r in non_en) / len(non_en):.0%}")
+    k4.metric("Break-rate, Indian languages", f"{sum(r['is_failure'] for r in indian) / len(indian):.0%}")
 
 lang_order = [lname(l) for l in langs if l in df["lang"].values]
 

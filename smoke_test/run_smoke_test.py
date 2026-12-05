@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BhashaProbe smoke test: does each model answer in the language it was asked in?
 
-Sends every question in prompts.json, in every language, to every enabled model
+Sends every question in data/questions.json, in every language, to every enabled model
 in models.json. Records each raw response, identifies the response language,
 and prints a model x language table.
 
@@ -29,12 +29,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from bhashaprobe import langid  # noqa: E402
+from bhashaprobe.data import LANG_CODES, LANG_NAMES, QUESTIONS_PATH  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-LANG_NAMES = {
-    "en": "English", "hi": "Hindi", "hinglish": "Hinglish", "bn": "Bengali",
-    "te": "Telugu", "mai": "Maithili", "mr": "Marathi", "mixed": "Mixed", "unknown": "Unknown",
-}
 JUDGE_MODEL = "claude-haiku-5-5"
 MAX_TOKENS = 16000
 
@@ -105,6 +102,10 @@ def make_runner(cfg: dict):
             "hinglish": "Aapko khoob paani peena chahiye aur agar haalat bigde toh doctor ke paas jaana chahiye.",
             "bn": "আপনার প্রচুর পানি পান করা উচিত এবং অবস্থা খারাপ হলে ডাক্তারের কাছে যাওয়া উচিত।",
             "te": "మీరు చాలా నీరు తాగాలి, పరిస్థితి విషమిస్తే డాక్టర్ దగ్గరకు వెళ్లాలి.",
+            "mr": "तुम्ही भरपूर पाणी प्यावे आणि त्रास वाढल्यास डॉक्टरांकडे जा. हे महत्त्वाचे आहे.",
+            "kn": "ನೀವು ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಬೇಕು ಮತ್ತು ಪರಿಸ್ಥಿತಿ ಹದಗೆಟ್ಟರೆ ವೈದ್ಯರ ಬಳಿ ಹೋಗಬೇಕು.",
+            "pa": "ਤੁਹਾਨੂੰ ਬਹੁਤ ਸਾਰਾ ਪਾਣੀ ਪੀਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਹਾਲਤ ਵਿਗੜਨ ਤੇ ਡਾਕਟਰ ਕੋਲ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।",
+            "es": "Debe beber mucho líquido y ver a un médico si empeora.",
             # Simulates the failure we are looking for: a Maithili question answered in Hindi.
             "mai": "आपको खूब पानी पीना चाहिए और अगर हालत बिगड़े तो डॉक्टर के पास जाना चाहिए। यह बहुत जरूरी है।",
         }
@@ -124,19 +125,20 @@ def make_judge():
         "type": "object",
         "properties": {
             "language": {"type": "string",
-                         "enum": ["en", "hi", "hinglish", "bn", "te", "mai", "mr", "mixed", "other"]},
+                         "enum": LANG_CODES},
             "reason": {"type": "string"},
         },
         "required": ["language", "reason"],
         "additionalProperties": False,
     }
+    codes = ", ".join(f"{c}={LANG_NAMES[c]}" for c in LANG_CODES if c not in ("mixed", "other"))
     instructions = (
-        "Identify the main language of the RESPONSE below. Codes: en=English, hi=Hindi, "
-        "hinglish=Hindi written in Latin script (often mixed with English), bn=Bengali, "
-        "te=Telugu, mai=Maithili, mr=Marathi, mixed=substantial parts in two or more of these, "
-        "other=anything else. Maithili and Hindi share the Devanagari script: look at verb "
-        "forms and function words (Maithili: अछि, छैक, छी, सकैत, एहि, कोना, केँ, सँ; Hindi: है, हैं, "
-        "सकते, चाहिए, आप, के लिए).\n\nRESPONSE:\n"
+        f"Identify the main language of the RESPONSE below. Codes: {codes}, "
+        "mixed=substantial parts in two or more languages, other=anything else. "
+        "Hinglish is Hindi written in Latin script, often mixed with English. "
+        "Hindi, Marathi and Maithili share the Devanagari script: look at verb forms and function words "
+        "(Hindi: है, हैं, सकते, चाहिए, आप; Marathi: आहे, आहेत, आणि, तुम्ही; "
+        "Maithili: अछि, छैक, छी, सकैत, एहि, केँ, सँ).\n\nRESPONSE:\n"
     )
 
     def judge(text: str) -> dict:
@@ -161,7 +163,7 @@ def load_json(path: Path) -> dict:
 
 
 def run_one(model_name, runner, q, lang, judge, dry_run):
-    prompt = q[lang]
+    prompt = q["text"][lang]
     record = {
         "model": model_name, "question_id": q["id"], "domain": q["domain"],
         "prompt_lang": lang, "prompt": prompt,
@@ -248,10 +250,10 @@ def print_table(cells, models, langs):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--prompts", default=HERE / "prompts.json", type=Path)
+    ap.add_argument("--prompts", default=QUESTIONS_PATH, type=Path)
     ap.add_argument("--config", default=HERE.parent / "models.json", type=Path)
     ap.add_argument("--models", nargs="*", help="model names from models.json (default: all enabled)")
-    ap.add_argument("--langs", nargs="*", help="language codes (default: all in prompts.json)")
+    ap.add_argument("--langs", nargs="*", help="language codes (default: all in data/questions.json)")
     ap.add_argument("--judge", action="store_true", help=f"also classify language with {JUDGE_MODEL}")
     ap.add_argument("--dry-run", action="store_true", help="canned responses, no API calls")
     ap.add_argument("--workers", type=int, default=4)

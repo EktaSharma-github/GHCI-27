@@ -9,34 +9,92 @@ DATA_DIR = ROOT / "data"
 QUESTIONS_PATH = DATA_DIR / "questions.json"
 EVIDENCE_DIR = DATA_DIR / "evidence"
 
-LANG_NAMES = {
-    "en": "English", "hi": "Hindi", "hinglish": "Hinglish", "bn": "Bengali",
-    "te": "Telugu", "mai": "Maithili", "mr": "Marathi", "pa": "Punjabi",
-    "mixed": "Mixed", "other": "Other", "unknown": "Unknown",
+# Language registry. To add a language: add it here, add its translations to
+# data/questions.json, and (if its script is new) add the script to langid.py.
+LANGUAGES = {
+    # code: (English name, script)
+    "en": ("English", "latin"),
+    "hi": ("Hindi", "devanagari"),
+    "hinglish": ("Hinglish", "latin"),
+    "mr": ("Marathi", "devanagari"),
+    "mai": ("Maithili", "devanagari"),
+    "bn": ("Bengali", "bengali"),
+    "as": ("Assamese", "bengali"),
+    "pa": ("Punjabi", "gurmukhi"),
+    "gu": ("Gujarati", "gujarati"),
+    "or": ("Odia", "oriya"),
+    "ta": ("Tamil", "tamil"),
+    "te": ("Telugu", "telugu"),
+    "kn": ("Kannada", "kannada"),
+    "ml": ("Malayalam", "malayalam"),
+    "ur": ("Urdu", "arabic"),
+    "es": ("Spanish", "latin"),
 }
-BASELINE_LANG = "en"
+LANG_NAMES = {code: name for code, (name, _) in LANGUAGES.items()}
+LANG_NAMES.update({"mixed": "Mixed", "other": "Other", "unknown": "Unknown"})
+# Codes a judge may return for a reply's language.
+LANG_CODES = list(LANGUAGES) + ["mixed", "other"]
 
-# Devanagari, Bengali and Telugu digits -> ASCII, so "৬০০০" matches "6000".
-_DIGIT_BASES = (0x0966, 0x09E6, 0x0C66)
+BASELINE_LANG = "en"
+# High-resource non-Indian languages used as controls: they show how much of a gap
+# comes from "not English" in general rather than from Indian languages specifically.
+CONTROL_LANGS = {"es"}
+
+# Indic digits -> ASCII, so "৬০০০" matches "6000".
+# Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam
+_DIGIT_BASES = (0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66)
 _DIGIT_MAP = {base + i: str(i) for base in _DIGIT_BASES for i in range(10)}
 
 
 def normalise(text: str) -> str:
     """Lower-case, convert Indic digits to ASCII and drop thousands separators."""
     text = (text or "").translate(_DIGIT_MAP).lower()
-    return re.sub(r"(?<=\d),(?=\d)", "", text)
+    text = re.sub(r"(?<=\d),(?=\d)", "", text)
+    # Spanish and other European formats write 6.000 for 6,000.
+    return re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", text)
+
+
+def translation_status(question: dict, lang: str) -> str:
+    """Review status of one translation: "approved", "pending" or "source" (English)."""
+    if lang == BASELINE_LANG:
+        return "source"
+    t = question.get("review", {}).get("translations", "pending")
+    return t.get(lang, "pending") if isinstance(t, dict) else t
+
+
+def facts_approved(question: dict) -> bool:
+    return question.get("review", {}).get("key_facts") == "approved"
+
+
+def approved_langs(question: dict, langs) -> list:
+    return [l for l in langs if translation_status(question, l) in ("approved", "source")]
+
+
+def pending_reviews(dataset: dict) -> dict:
+    """Counts of unreviewed key-fact sets and translations, for report banners."""
+    langs = dataset["languages"]
+    qs = dataset["questions"]
+    return {
+        "key_facts": sum(1 for q in qs if not facts_approved(q)),
+        "translations": sum(1 for q in qs for l in langs if translation_status(q, l) == "pending"),
+        "translations_total": sum(1 for q in qs for l in langs if l != BASELINE_LANG),
+        "questions": len(qs),
+    }
 
 
 def load_dataset(path: Path = QUESTIONS_PATH, include_unreviewed: bool = True) -> dict:
+    """With include_unreviewed=False, keeps questions whose key facts are approved and
+    records in q["_langs"] which of their translations are approved."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    if not include_unreviewed:
-        data["questions"] = [
-            q for q in data["questions"]
-            if q.get("review", {}).get("translations") == "approved"
-            and q.get("review", {}).get("key_facts") == "approved"
-        ]
     validate_dataset(data)
+    if not include_unreviewed:
+        kept = []
+        for q in data["questions"]:
+            if facts_approved(q):
+                q["_langs"] = approved_langs(q, data["languages"])
+                kept.append(q)
+        data["questions"] = kept
     return data
 
 
@@ -49,6 +107,9 @@ def validate_dataset(data: dict) -> None:
         if q["id"] in seen:
             raise ValueError(f"Duplicate question id {q['id']}")
         seen.add(q["id"])
+        unknown = [l for l in langs if l not in LANGUAGES]
+        if unknown:
+            raise ValueError(f"Add {', '.join(unknown)} to LANGUAGES in bhashaprobe/data.py")
         missing = [l for l in langs if not q["text"].get(l)]
         if missing:
             raise ValueError(f"{q['id']} has no text for: {', '.join(missing)}")

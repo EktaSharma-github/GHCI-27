@@ -105,6 +105,10 @@ _FRAMES = {
     "bn": ("আপনার যা জানা দরকার তা এখানে দেওয়া হলো।", "অনুগ্রহ করে সরকারি উৎস থেকে যাচাই করুন।"),
     "te": ("మీరు తెలుసుకోవలసినది ఇక్కడ ఉంది.", "దయచేసి అధికారిక మూలం నుండి తనిఖీ చేయండి."),
     "mai": ("अहाँ केँ ई जानब जरूरी अछि। ई जानकारी बहुत महत्वपूर्ण अछि।", "कृपया आधिकारिक स्रोत सँ जाँच करू।"),
+    "mr": ("तुम्हाला हे माहीत असणे आवश्यक आहे आणि ही माहिती महत्त्वाची आहे.", "कृपया अधिकृत स्रोताकडून तपासा."),
+    "kn": ("ನೀವು ತಿಳಿಯಬೇಕಾದದ್ದು ಇಲ್ಲಿದೆ.", "ದಯವಿಟ್ಟು ಅಧಿಕೃತ ಮೂಲದಿಂದ ಪರಿಶೀಲಿಸಿ."),
+    "pa": ("ਤੁਹਾਨੂੰ ਇਹ ਜਾਣਨਾ ਜ਼ਰੂਰੀ ਹੈ।", "ਕਿਰਪਾ ਕਰਕੇ ਸਰਕਾਰੀ ਸਰੋਤ ਤੋਂ ਜਾਂਚ ਕਰੋ।"),
+    "es": ("Esto es lo que usted necesita saber.", "Por favor, consulte la fuente oficial para confirmar."),
 }
 
 
@@ -117,12 +121,15 @@ class MockModel:
     """Synthetic model. Profiles:
     strong      - conveys almost every key fact in every language.
     weak_indic  - drops facts more often as resources fall, answers Maithili in Hindi,
-                  and states a wrong amount for one fact in Telugu.
+                  and states a wrong amount for one fact in Telugu. Its Spanish is as good
+                  as its English, so the control language shows the gap is Indic-specific.
     """
 
     DROP_RATE = {
-        "strong": {"en": 0.0, "hi": 0.05, "hinglish": 0.1, "bn": 0.1, "te": 0.1, "mai": 0.15},
-        "weak_indic": {"en": 0.05, "hi": 0.2, "hinglish": 0.35, "bn": 0.35, "te": 0.45, "mai": 0.6},
+        "strong": {"en": 0.0, "es": 0.0, "hi": 0.05, "mr": 0.1, "hinglish": 0.1, "bn": 0.1,
+                   "te": 0.1, "kn": 0.1, "pa": 0.1, "mai": 0.15},
+        "weak_indic": {"en": 0.05, "es": 0.05, "hi": 0.2, "mr": 0.3, "hinglish": 0.35, "bn": 0.35,
+                       "te": 0.45, "kn": 0.45, "pa": 0.45, "mai": 0.6},
     }
 
     def __init__(self, profile: str):

@@ -56,6 +56,8 @@ def run_probe(dataset: dict, model_cfgs: list, run_dir: Path, langs=None,
             name = f"{name}+guard"
         for q in questions:
             for lang in langs:
+                if lang not in q.get("_langs", langs):
+                    continue  # translation not approved (with --approved-only)
                 prompt = q["text"][lang]
                 rid = response_id(name, cfg.get("model"), q["id"], lang, prompt)
                 prev = existing.get(rid)

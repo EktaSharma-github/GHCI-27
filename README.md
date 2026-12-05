@@ -14,7 +14,21 @@ questions     models     judge vs     scorecard, dashboard,
 - **Meaning, not wording.** A Hindi answer doesn't need the same words as an English one. It must convey the same facts, precautions and next steps.
 - **Every number is traceable.** Each score links to the exact prompt, response, verdicts and evidence behind it.
 
-Prototype scope: government schemes and public health; English, Hindi, Hinglish, Bengali, Telugu and Maithili.
+Prototype scope: government schemes and public health, in 10 languages:
+
+| Group | Languages |
+|---|---|
+| Baseline | English |
+| Indian languages | Hindi, Marathi, Bengali, Telugu, Kannada, Punjabi, Maithili (lower-resource) |
+| Code-mixed | Hinglish (Hindi typed in Latin script) |
+| Control | Spanish: a high-resource non-Indian language. If Spanish stays close to English while Indian languages fall behind, the gap is specific to Indian languages, not to translation in general. |
+
+**Adding a language** takes three steps:
+1. Add it to `LANGUAGES` in `bhashaprobe/data.py`. Tamil, Gujarati, Odia, Malayalam, Assamese and Urdu are already listed.
+2. Add its code to `languages` in `data/questions.json`, with a translation of each question.
+3. If it uses a new script, or shares a script with another language (as Hindi, Marathi and Maithili do), add detection rules to `bhashaprobe/langid.py`.
+
+`generate` translates new questions into every language listed in the dataset.
 
 ## Quick start (no API keys needed)
 
@@ -124,15 +138,14 @@ This reports agreement and Cohen's kappa, overall and per language. Publish them
 
 ## Data
 
-- `data/questions.json`: 5 seed questions in 6 languages, each with key facts tagged as `fact` or `safety` and marked `critical` or not.
+- `data/questions.json`: 5 seed questions in 10 languages, each with key facts tagged as `fact` or `safety` and marked `critical` or not.
 - `data/evidence/*.md`: evidence summaries with links to the official sources.
 
 **Everything here is a draft.** Before reporting results:
-- a native speaker must check every translation;
-- a team member must check every key fact and evidence line against the official source;
-- set the question's `review` fields to `approved` once both are done.
+- a native speaker must check every translation, then set `review.translations.<lang>` to `approved`;
+- a team member must check every key fact and evidence line against the official source, then set `review.key_facts` to `approved`.
 
-`--approved-only` runs only approved questions.
+Translations are approved one language at a time, so a language can join the results as soon as its reviewer is done. `--approved-only` runs only approved key facts and translations.
 
 ## Layout
 

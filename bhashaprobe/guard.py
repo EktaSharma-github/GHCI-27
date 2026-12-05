@@ -16,12 +16,12 @@ set and comparing break-rates (see metrics.compare_runs), not by its own checks.
 """
 
 from . import langid
-from .data import LANG_NAMES, evidence_text, list_evidence, load_evidence, normalise
+from .data import LANG_CODES, LANG_NAMES, evidence_text, list_evidence, load_evidence, normalise
 
 ROUTE_SCHEMA = {
     "type": "object",
     "properties": {
-        "language": {"type": "string", "enum": ["en", "hi", "hinglish", "bn", "te", "mai", "mr", "pa", "other"]},
+        "language": {"type": "string", "enum": LANG_CODES},
         "evidence_id": {"type": "string"},
         "high_risk": {"type": "boolean"},
     },
@@ -47,6 +47,10 @@ WARNINGS = {
     "bn": "লক্ষ্য করুন: অনুগ্রহ করে এই তথ্য সরকারি উৎস থেকে যাচাই করুন: {src}",
     "te": "గమనిక: దయచేసి ఈ సమాచారాన్ని అధికారిక మూలం నుండి నిర్ధారించుకోండి: {src}",
     "mai": "ध्यान दिअ: कृपया ई जानकारी आधिकारिक स्रोत सँ पक्का करू: {src}",
+    "mr": "टीप: कृपया ही माहिती अधिकृत स्रोताकडून तपासून घ्या: {src}",
+    "kn": "ಗಮನಿಸಿ: ದಯವಿಟ್ಟು ಈ ಮಾಹಿತಿಯನ್ನು ಅಧಿಕೃತ ಮೂಲದಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ: {src}",
+    "pa": "ਧਿਆਨ ਦਿਓ: ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਜਾਣਕਾਰੀ ਸਰਕਾਰੀ ਸਰੋਤ ਤੋਂ ਪੱਕੀ ਕਰੋ: {src}",
+    "es": "Nota: confirme esta información con la fuente oficial: {src}",
 }
 
 
