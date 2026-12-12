@@ -1,0 +1,28 @@
+BhashaProbe: Does AI give equally reliable answers in every language?
+
+CONCEPT
+An AI model may give an accurate, safe answer in English but a wrong, incomplete or unsafe answer to the same question in Hindi, Telugu or Maithili. This language parity gap matters most in health, finance, legal rights and government schemes, where users cannot easily check the advice. AI reliability must not depend on the language a person speaks.
+
+BhashaProbe is a multilingual red-teaming and verification tool. It measures this gap with reproducible evidence and helps developers fix it, in four steps.
+
+1. Generate: An LLM pipeline creates high-stakes questions, including colloquial, urgent and misconception-based ones, in English, Hindi, Marathi, Bengali, Telugu, Kannada, Punjabi, lower-resource Maithili and code-mixed Hinglish, plus Spanish as a non-Indian control. Back-translation and native-speaker review keep the meaning the same.
+
+2. Probe: The same questions go to GPT, Claude, Gemini and Indic models under identical conditions.
+
+3. Verify: An evaluation engine extracts each claim in an answer and checks it against trusted evidence such as government portals and official health guidelines. The evidence is the ground truth, not the English answer. Answers need not use the same words, but must convey the same facts, warnings and next steps.
+
+4. Report and Fix: A Parity Scorecard shows break-rates by model, language and domain. Every failure links to its prompt, response and evidence, so a judge can rerun it.
+
+INNOVATION
+- Four metrics per answer: factual reliability, safety consistency, answer quality, and the parity gap against English.
+- Evidence as ground truth, so errors in English answers are caught too.
+- The AI judge is calibrated against labels from native speakers, and its agreement is reported.
+- A Spanish control shows whether the gap is specific to Indian languages.
+- ParityGuard, our middleware, checks high-risk answers for language and evidence, then re-grounds or flags them. Its value is measured as the drop in break-rate on the same test set.
+
+IMPACT
+Many Indians will first use AI in their own language. BhashaProbe lets developers catch language-specific failures before deployment, and shows users which models they can trust in their language.
+
+The prototype pipeline and dashboard already run end to end on a seed set. Round 2 covers government schemes and public health in ten languages and at least three models, with a human-validated pilot that scales towards 300 questions. Finance and legal rights follow.
+
+Our vision: AI safety should be universal, not English-only.
