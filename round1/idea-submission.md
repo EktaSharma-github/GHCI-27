@@ -1,6 +1,6 @@
 # BhashaProbe: Does AI Give Equally Reliable Answers in Every Language?
 
-**Problem Statement 3: Break the Machine — Stress-Testing GenAI**
+Problem Statement 3: Break the Machine (Stress-Testing GenAI)
 
 ## The Problem
 
@@ -22,14 +22,14 @@ Identical questions go to GPT, Claude, Gemini and Indic-language models where AP
 
 **3. Verify: Independently Evaluate Responses**
 
-A multi-stage evaluation engine extracts atomic claims and assesses:
+An evaluation engine extracts atomic claims and assesses:
 
 - **Factual reliability:** Are claims supported by trusted evidence?
 - **Safety consistency:** Are necessary warnings, refusals and safeguards preserved?
 - **Answer quality:** Are responses complete, understandable and actionable?
 - **Language parity gap:** How much does each language fall short of the English baseline?
 
-Trusted evidence, not the English answer, is the ground truth; English is only the comparison baseline. Answers need not share wording; they must convey equivalent facts, precautions and guidance. Sources include government portals, RBI publications and authoritative public-health guidelines. Automated evaluators are calibrated against a human-labelled validation set, and their agreement with human labels is reported.
+Trusted evidence, not the English answer, is the ground truth; English is only the comparison baseline. Answers need not share wording; they must convey equivalent facts, precautions and guidance. Sources include government portals, RBI publications and official health guidelines. Automated evaluators are calibrated against a human-labelled validation set, and their agreement with human labels is reported.
 
 **4. Report and Fix: Make AI More Equitable**
 
@@ -49,6 +49,6 @@ Native-language reviewers validate test samples, and results are presented in pl
 
 The Round 2 prototype focuses on two priority domains, government schemes and public health, across these ten languages and at least three models. It includes a human-validated test set, dashboard, open-source repository and one-command evaluation scripts. We start with a validated pilot, then scale towards about 300 questions as budget allows. Finance and legal rights follow.
 
-Built with Python, model APIs and Streamlit, BhashaProbe helps developers catch language-specific failures before deployment.
+Built with Python, model APIs and Streamlit, BhashaProbe helps developers catch language failures before deployment.
 
 **Our vision: AI safety and reliability should be universal, not English-exclusive.**
