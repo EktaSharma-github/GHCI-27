@@ -54,14 +54,24 @@
       "_note": "OpenAI's open-weight model, served free by Groq (Groq no longer serves Llama chat models)."
     },
     {
+      "name": "gpt-oss-20b",
+      "provider": "openai_compatible",
+      "model": "openai/gpt-oss-20b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "enabled": true,
+      "family": "openai",
+      "_note": "Smaller version of gpt-oss-120b, free on Groq: shows whether model size changes the language gap."
+    },
+    {
       "name": "qwen3.8-27b",
       "provider": "openai_compatible",
       "model": "qwen/qwen3.8-27b",
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
-      "enabled": true,
+      "enabled": false,
       "family": "qwen",
-      "_note": "Alibaba's open model, free on Groq.",
+      "_note": "Free Groq tier allows only 1,000 output tokens a minute, so answers are cut off mid-sentence (tested Dec 2026). Usable only on a paid tier.",
       "max_tokens": 4000
     }
   ],

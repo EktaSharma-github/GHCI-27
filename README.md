@@ -47,7 +47,7 @@ Everything can run on free tiers. Limits change often, so check each provider's 
 
 | Role | Default | Key | Notes |
 |---|---|---|---|
-| Models tested | gpt-oss-120b and Qwen3.8 27B (both free on Groq), Sarvam 105B | `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
+| Models tested | gpt-oss-120b and gpt-oss-20b (both free on Groq), Sarvam 105B | `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
 | Judge, ParityGuard checks, question generator | `gemini-judge` (Gemini Flash-Lite) | `GEMINI_API_KEY` | Free. Google isn't one of the tested model families |
 | Paid alternative | `claude-judge` | `ANTHROPIC_API_KEY` | Most reliable structured output |
 
