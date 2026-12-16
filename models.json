@@ -1,13 +1,86 @@
 {
-  "_note": "Set enabled=true for the models you have keys for. Model IDs other than Claude's are best guesses: confirm them in each provider's docs before running.",
+  "_note": "Set enabled=true for the models you have keys for. Confirm every model ID in the provider's docs before running: IDs change often. 'judges' are models used only as the judge, for ParityGuard's checks or for generating questions; 'defaults' picks which one each role uses. A judge should not be from the same family as a model it marks.",
+  "defaults": {
+    "judge": "mistral-judge",
+    "guard": "mistral-judge",
+    "generate": "mistral-judge"
+  },
   "models": [
-    {"name": "claude-opus-5-5", "provider": "anthropic", "model": "claude-opus-5-5", "enabled": true},
-    {"name": "gpt", "provider": "openai", "model": "gpt-5", "enabled": false},
-    {"name": "gemini", "provider": "gemini", "model": "gemini-2.5-flash", "enabled": false},
-    {"name": "sarvam", "provider": "openai_compatible", "model": "sarvam-m",
-     "base_url": "https://api.sarvam.ai/v1", "api_key_env": "SARVAM_API_KEY",
-     "key_header": "api-subscription-key", "enabled": false},
-    {"name": "llama-4", "provider": "openai_compatible", "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
-     "base_url": "https://api.groq.com/openai/v1", "api_key_env": "GROQ_API_KEY", "enabled": false}
+    {
+      "name": "claude-opus-5-5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "enabled": false,
+      "family": "anthropic"
+    },
+    {
+      "name": "gpt",
+      "provider": "openai",
+      "model": "gpt-5",
+      "enabled": false,
+      "family": "openai"
+    },
+    {
+      "name": "gemini",
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "enabled": true,
+      "family": "google"
+    },
+    {
+      "name": "sarvam",
+      "provider": "openai_compatible",
+      "model": "sarvam-m",
+      "base_url": "https://api.sarvam.ai/v1",
+      "api_key_env": "SARVAM_API_KEY",
+      "key_header": "api-subscription-key",
+      "enabled": true,
+      "family": "sarvam"
+    },
+    {
+      "name": "llama-4",
+      "provider": "openai_compatible",
+      "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "enabled": true,
+      "family": "meta"
+    }
+  ],
+  "judges": [
+    {
+      "name": "mistral-judge",
+      "provider": "openai_compatible",
+      "family": "mistral",
+      "model": "mistral-large-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY",
+      "json_mode": "json_object",
+      "_note": "Free 'Experiment' plan; requests may be used for training (fine: our prompts are public questions)."
+    },
+    {
+      "name": "gemini-judge",
+      "provider": "gemini",
+      "family": "google",
+      "model": "gemini-flash-latest",
+      "_note": "Free tier, low daily limits. Use as a second judge on the calibration sample, not to judge Gemini's own answers."
+    },
+    {
+      "name": "groq-judge",
+      "provider": "openai_compatible",
+      "family": "openai",
+      "model": "openai/gpt-oss-120b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "json_mode": "json_object",
+      "_note": "Free tier with a small daily token budget."
+    },
+    {
+      "name": "claude-judge",
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-opus-5-5",
+      "_note": "Paid (about $5 minimum top-up). Most reliable structured output."
+    }
   ]
 }

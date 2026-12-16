@@ -66,11 +66,27 @@ def default_judge_kind(args):
     return "lexical" if mock or getattr(args, "mock", False) else "llm"
 
 
+def self_judged_models(run_dir: Path, judge) -> list:
+    """Tested models from the same family as the judge (self-preference risk)."""
+    family = getattr(judge, "family", None)
+    if not family:
+        return []
+    from .llm import load_llm_configs, model_family
+    cfgs = load_llm_configs()
+    tested = {r["model"].removesuffix("+guard") for r in read_jsonl(run_dir / "responses.jsonl")}
+    return sorted(m for m in tested if m in cfgs and model_family(cfgs[m]) == family)
+
+
 def cmd_judge(args):
     from .judge import make_judge, run_judge
     dataset = load_dataset(args.dataset)
     judge = make_judge(default_judge_kind(args), args.judge_model)
-    write_meta(run_dir_for(args.run), judge=judge.name)
+    overlap = self_judged_models(run_dir_for(args.run), judge)
+    if overlap:
+        print(f"Warning: the judge ({judge.name}) is from the same family as {', '.join(overlap)}. "
+              f"A model may favour its own family's answers: report these results with care, or "
+              f"judge them again with a second judge (--judge-model).")
+    write_meta(run_dir_for(args.run), judge=judge.name, self_judged_models=overlap)
     run_judge(dataset, run_dir_for(args.run), judge, workers=args.workers)
 
 
@@ -163,12 +179,13 @@ def main(argv=None):
         p.add_argument("--models", nargs="*", help="model names from models.json (default: enabled ones)")
         p.add_argument("--langs", nargs="*")
         p.add_argument("--guard", action="store_true", help="also run every model behind ParityGuard")
-        p.add_argument("--guard-model", help="model for ParityGuard's checks (default claude-sonnet-5-5)")
+        p.add_argument("--guard-model", help="model for ParityGuard's checks (default: models.json defaults.guard)")
         p.add_argument("--approved-only", action="store_true", help="only approved key facts and translations")
 
     def judge_opts(p):
         p.add_argument("--judge", choices=["llm", "lexical"], help="default: llm, or lexical for mock runs")
-        p.add_argument("--judge-model", help="Claude model for the LLM judge (default claude-opus-5-5)")
+        p.add_argument("--judge-model", help="a name from the 'judges' list in models.json, or a Claude model ID "
+                       "(default: models.json defaults.judge)")
 
     p = sub.add_parser("run", help="probe + judge + report")
     common(p); probe_opts(p); judge_opts(p); p.set_defaults(func=cmd_run)

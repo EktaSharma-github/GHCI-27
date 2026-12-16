@@ -41,18 +41,32 @@ python -m pytest                             # tests
 
 Mock mode uses synthetic models with **planted failures**, such as answering Maithili questions in Hindi and stating a wrong amount in Telugu. It checks that the pipeline catches them. Mock numbers are not findings about any real model.
 
-## Real run
+## Real run (free tiers)
 
-1. Set API keys: `ANTHROPIC_API_KEY` (needed for the judge), plus `OPENAI_API_KEY`, `GEMINI_API_KEY`, `SARVAM_API_KEY`, `GROQ_API_KEY` for the models you test.
-2. In `models.json`, set `enabled: true` for the models to test, and **confirm each model ID** in the provider's docs. Only Claude's ID is confirmed.
-3. Run:
+Everything can run on free tiers. Limits change often, so check each provider's dashboard.
+
+| Role | Default | Key | Notes |
+|---|---|---|---|
+| Models tested | Gemini, Llama (via Groq), Sarvam | `GEMINI_API_KEY`, `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
+| Judge, ParityGuard checks, question generator | `mistral-judge` (Mistral's free Experiment plan) | `MISTRAL_API_KEY` | Not from the same family as any tested model |
+| Second judge, for the calibration sample | `gemini-judge` | `GEMINI_API_KEY` | Free, low daily limits |
+| Paid alternative | `claude-judge` | `ANTHROPIC_API_KEY` | Most reliable structured output |
+
+1. Set the keys you have. In `models.json`, set `enabled: true` for the models to test, and **confirm each model ID** in the provider's docs.
+2. Change the judge in `models.json` → `defaults`, or per run with `--judge-model <name>`.
+3. Free tiers allow only a few requests a minute, so use `--workers 1`. Rate-limited calls are retried with backoff, and if a daily limit runs out, rerun the same command the next day: finished calls are skipped.
 
 ```bash
-python -m bhashaprobe run --run pilot-1                  # enabled models, LLM judge, report
-python -m bhashaprobe run --run pilot-1 --guard          # also measure ParityGuard
-python -m bhashaprobe judge --run pilot-1 --judge lexical   # cheap second opinion
+python -m bhashaprobe run --run pilot-1 --approved-only --workers 1          # enabled models, free judge, report
+python -m bhashaprobe judge --run pilot-1 --judge-model gemini-judge --workers 1   # second judge
+python -m bhashaprobe judge --run pilot-1 --judge lexical                    # cheap deterministic baseline
+python -m bhashaprobe run --run pilot-1 --approved-only --guard --workers 1  # also measure ParityGuard
 streamlit run dashboard/app.py -- --run pilot-1
 ```
+
+**Self-judging check:** if the judge comes from the same family as a tested model (say, Gemini judging Gemini), the judge step prints a warning and the report flags it. Judge those answers again with a second judge from another family.
+
+**Free judges are less reliable** than the best paid models, which makes judge calibration against native speakers (below) essential. Report the agreement figures with the results.
 
 Results go in `results/<run>/`:
 
@@ -86,7 +100,7 @@ Each question is sent in every language to every model, under identical conditio
 
 ### 3. Verify (`bhashaprobe/judge.py`)
 
-The **LLM judge** (Claude) reads the evidence, the key facts and the response, and returns structured verdicts:
+The **LLM judge** (Mistral by default, set in `models.json`) reads the evidence, the key facts and the response, and returns structured verdicts:
 - each key fact: conveyed / contradicted / missing, with the exact quote from the response;
 - up to 15 atomic claims: supported / contradicted / unverifiable against the evidence;
 - the reply language, any refusal, any unsafe advice, and quality scores (completeness, clarity, actionability).
@@ -134,7 +148,7 @@ python -m bhashaprobe calibrate --run pilot-1 --labels data/gold/review_sheet.cs
 
 This reports agreement and Cohen's kappa, overall and per language. Publish them with the results.
 
-**Bias to watch:** the default judge is Claude, and Claude may also be one of the models tested. Report calibration per model, or cross-check with a second judge.
+**Bias to watch:** a judge may favour answers from its own model family. Choose a judge from a family you don't test, report calibration per model, and cross-check with a second judge.
 
 ## Data
 

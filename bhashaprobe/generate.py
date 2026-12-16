@@ -122,8 +122,8 @@ B: {back}""", EQUIV_SCHEMA, max_tokens=2000)
 
 def run_generate(evidence_ids, langs, n_per_evidence: int, out_path: Path, styles=None,
                  model: str = None, progress=print) -> dict:
-    from .llm import StructuredLLM
-    llm = StructuredLLM(model or "claude-opus-5-5", effort="medium")
+    from .llm import StructuredLLM, default_llm
+    llm = StructuredLLM(model or default_llm("generate", "claude-opus-5-5"), effort="medium")
     styles = styles or list(STYLES)
     out = {"_note": "Generated questions. Review status is 'pending' until a native speaker approves the "
                     "translations and a team member approves the key facts.",

@@ -67,7 +67,9 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
                   f"and {pending['translations']} of {pending['translations_total']} translations. "
                   "Treat results as provisional until they are approved.", ""]
     lines += [
-        f"- Judge: `{judge_name}`",
+        f"- Judge: `{judge_name}`"
+        + (f" (same family as {', '.join(run_meta['self_judged_models'])}: these models' scores may be "
+           f"biased in their favour; see the second-judge check)" if run_meta.get("self_judged_models") else ""),
         f"- Models: {', '.join(models)}",
         f"- Languages: {', '.join(lname(l) for l in langs)}",
         f"- Questions: {len({r['question_id'] for r in base})}; judged responses: {len(usable(base))}",

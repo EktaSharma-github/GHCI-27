@@ -72,8 +72,8 @@ class ParityGuard:
         self.mock = mock
         self.evidence_ids = list_evidence()
         if not mock:
-            from .llm import StructuredLLM
-            self.llm = StructuredLLM(check_model or "claude-sonnet-5-5", effort="low")
+            from .llm import StructuredLLM, default_llm
+            self.llm = StructuredLLM(check_model or default_llm("guard", "claude-sonnet-5-5"), effort="low")
 
     # -- steps ------------------------------------------------------------- #
 

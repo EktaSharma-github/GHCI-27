@@ -128,9 +128,10 @@ RESPONSE TO JUDGE:
 
 class LLMJudge:
     def __init__(self, model: str = None, effort: str = "medium"):
-        from .llm import DEFAULT_JUDGE_MODEL, StructuredLLM
-        self.llm = StructuredLLM(model or DEFAULT_JUDGE_MODEL, effort)
+        from .llm import DEFAULT_JUDGE_MODEL, StructuredLLM, default_llm
+        self.llm = StructuredLLM(model or default_llm("judge", DEFAULT_JUDGE_MODEL), effort)
         self.name = f"llm:{self.llm.model}"
+        self.family = self.llm.family
 
     def judge(self, question: dict, record: dict) -> dict:
         out = self.llm.call(build_judge_prompt(question, record), JUDGE_SCHEMA, system=JUDGE_SYSTEM)
