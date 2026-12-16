@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6573"/>
+    </marker>
+    <style>
+      .t  { fill:#1C2430; }
+      .s  { fill:#5B6573; }
+      .h  { font-size:30px; font-weight:700; }
+      .sub{ font-size:19px; }
+      .b  { font-size:19.5px; fill:#2B3440; }
+      .box{ fill:#F6F7F9; stroke:#D5DAE1; stroke-width:2; }
+      .ln { stroke:#5B6573; stroke-width:2.5; fill:none; }
+      .lbl{ font-size:17px; fill:#5B6573; font-style:italic; }
+      .num{ font-size:22px; font-weight:700; fill:#FFFFFF; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="60" y="72" class="t" font-size="40" font-weight="800">BhashaProbe: system architecture</text>
+  <text x="60" y="108" class="s" font-size="21">Does an AI that answers well in English stay accurate, safe and useful in Indian languages?</text>
+
+  <!-- Inputs band -->
+  <rect x="60" y="138" width="1800" height="92" rx="14" fill="#FFF8E6" stroke="#E8C66A" stroke-width="2"/>
+  <text x="88" y="176" class="t" font-size="21" font-weight="700">Trusted evidence</text>
+  <text x="88" y="208" class="b">Government portals, WHO / MoHFW guidance</text>
+  <text x="690" y="176" class="t" font-size="21" font-weight="700">Questions + key facts</text>
+  <text x="690" y="208" class="b">What a correct answer must say: facts and safety advice</text>
+  <text x="1340" y="176" class="t" font-size="21" font-weight="700">Ground truth = evidence</text>
+  <text x="1340" y="208" class="b">English is only the comparison baseline</text>
+  <line x1="660" y1="156" x2="660" y2="212" stroke="#E8C66A" stroke-width="2"/>
+  <line x1="1310" y1="156" x2="1310" y2="212" stroke="#E8C66A" stroke-width="2"/>
+
+  <!-- arrows from inputs -->
+  <path d="M270,230 L270,286" class="ln" marker-end="url(#arr)"/>
+  <text x="282" y="266" class="lbl">drafts from</text>
+  <path d="M1190,230 L1190,286" class="ln" marker-end="url(#arr)"/>
+  <text x="1202" y="266" class="lbl">checks against</text>
+
+  <!-- Stage 1: Generate -->
+  <rect x="60" y="290" width="420" height="370" rx="16" class="box"/>
+  <rect x="60" y="290" width="420" height="8" rx="4" fill="#6D5BD0"/>
+  <circle cx="102" cy="342" r="22" fill="#6D5BD0"/><text x="102" y="350" class="num" text-anchor="middle">1</text>
+  <text x="138" y="352" class="t h">Generate</text>
+  <text x="84" y="404" class="b">LLM drafts questions from evidence</text>
+  <text x="84" y="436" class="b">4 styles: plain, colloquial,</text>
+  <text x="84" y="464" class="b">   misconception, urgent</text>
+  <text x="84" y="496" class="b">Key facts tagged fact / safety,</text>
+  <text x="84" y="524" class="b">   critical or not</text>
+  <text x="84" y="556" class="b">Translate, back-translate,</text>
+  <text x="84" y="584" class="b">   check meaning survived</text>
+  <text x="84" y="616" class="b">10 languages incl. Maithili, Hinglish</text>
+  <text x="84" y="644" class="b">   + Spanish as a control</text>
+
+  <!-- Stage 2: Probe -->
+  <rect x="520" y="290" width="420" height="370" rx="16" class="box"/>
+  <rect x="520" y="290" width="420" height="8" rx="4" fill="#1F8A70"/>
+  <circle cx="562" cy="342" r="22" fill="#1F8A70"/><text x="562" y="350" class="num" text-anchor="middle">2</text>
+  <text x="598" y="352" class="t h">Probe</text>
+  <text x="544" y="404" class="b">Same question, every language,</text>
+  <text x="544" y="432" class="b">   every model, identical settings</text>
+  <text x="544" y="468" class="b">gpt-oss-120b · gpt-oss-20b (Groq)</text>
+  <text x="544" y="500" class="b">Sarvam 105B (Indian model)</text>
+  <text x="544" y="536" class="b">Refusals and errors recorded,</text>
+  <text x="544" y="564" class="b">   never hidden</text>
+  <text x="544" y="600" class="b">One lane per model, retries,</text>
+  <text x="544" y="628" class="b">   resumable runs</text>
+
+  <!-- Stage 3: Verify -->
+  <rect x="980" y="290" width="420" height="370" rx="16" class="box"/>
+  <rect x="980" y="290" width="420" height="8" rx="4" fill="#D9822B"/>
+  <circle cx="1022" cy="342" r="22" fill="#D9822B"/><text x="1022" y="350" class="num" text-anchor="middle">3</text>
+  <text x="1058" y="352" class="t h">Verify</text>
+  <text x="1004" y="404" class="b">LLM judge (Gemini Flash-Lite):</text>
+  <text x="1004" y="432" class="b">   never marks its own model family</text>
+  <text x="1004" y="468" class="b">Each key fact: conveyed /</text>
+  <text x="1004" y="496" class="b">   contradicted / missing, with quote</text>
+  <text x="1004" y="532" class="b">Claims checked against evidence;</text>
+  <text x="1004" y="560" class="b">   unsafe advice; quality 1–5</text>
+  <text x="1004" y="596" class="b">Script detector settles</text>
+  <text x="1004" y="624" class="b">   the reply language</text>
+
+  <!-- Stage 4: Report -->
+  <rect x="1440" y="290" width="420" height="370" rx="16" class="box"/>
+  <rect x="1440" y="290" width="420" height="8" rx="4" fill="#2F6FDE"/>
+  <circle cx="1482" cy="342" r="22" fill="#2F6FDE"/><text x="1482" y="350" class="num" text-anchor="middle">4</text>
+  <text x="1518" y="352" class="t h">Report</text>
+  <text x="1464" y="404" class="b">Break-rate per model × language,</text>
+  <text x="1464" y="432" class="b">   with 95% bootstrap interval</text>
+  <text x="1464" y="468" class="b">Parity gap vs English,</text>
+  <text x="1464" y="496" class="b">   paired by question</text>
+  <text x="1464" y="532" class="b">Every failure traceable: prompt,</text>
+  <text x="1464" y="560" class="b">   answer, verdicts, evidence</text>
+  <text x="1464" y="596" class="b">Parity Scorecard +</text>
+  <text x="1464" y="624" class="b">   Streamlit dashboard</text>
+
+  <!-- stage arrows -->
+  <path d="M480,475 L516,475" class="ln" marker-end="url(#arr)"/>
+  <path d="M940,475 L976,475" class="ln" marker-end="url(#arr)"/>
+  <path d="M1400,475 L1436,475" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Human in the loop -->
+  <rect x="60" y="712" width="640" height="200" rx="16" fill="#F2F0FC" stroke="#B9B0EA" stroke-width="2"/>
+  <text x="88" y="756" class="t" font-size="25" font-weight="700">Human in the loop</text>
+  <text x="88" y="792" class="b">Native speakers approve each translation</text>
+  <text x="88" y="822" class="b">Team checks key facts against official sources</text>
+  <text x="88" y="852" class="b">Blind labels of AI answers measure judge</text>
+  <text x="88" y="880" class="b">   accuracy (agreement, Cohen's kappa)</text>
+  <path d="M270,712 L270,664" class="ln" marker-end="url(#arr)"/>
+  <text x="282" y="696" class="lbl">approved items only</text>
+
+  <!-- ParityGuard -->
+  <rect x="980" y="712" width="880" height="200" rx="16" fill="#EAF6F2" stroke="#8CCBB8" stroke-width="2"/>
+  <text x="1008" y="756" class="t" font-size="25" font-weight="700">ParityGuard: the fix (middleware for any model)</text>
+  <text x="1008" y="792" class="b">Route to evidence → check language and claims → re-ground the answer</text>
+  <text x="1008" y="822" class="b">in the user's language → if still unsure, flag it with the official source</text>
+  <text x="1008" y="858" class="b">Judged like any model: rerun the same test set, compare break-rate</text>
+  <text x="1008" y="886" class="b">before vs after, to show the fix works</text>
+  <path d="M1650,660 L1650,708" class="ln" marker-end="url(#arr)"/>
+  <text x="1662" y="692" class="lbl">failures found</text>
+  <path d="M980,805 L780,805 L780,664" class="ln" marker-end="url(#arr)"/>
+  <text x="792" y="700" class="lbl">wraps each model;</text>
+  <text x="792" y="722" class="lbl">rerun the probe</text>
+
+  <!-- Tech stack -->
+  <rect x="60" y="936" width="1800" height="104" rx="14" fill="#F6F7F9" stroke="#D5DAE1" stroke-width="2"/>
+  <text x="88" y="976" class="t" font-size="21" font-weight="700">Tech stack</text>
+  <text x="240" y="976" class="b">Python · OpenAI-compatible APIs (Groq, Sarvam, Gemini) · Streamlit + Altair · pytest with offline mock models</text>
+  <text x="88" y="1016" class="t" font-size="21" font-weight="700">Reproducible</text>
+  <text x="240" y="1016" class="b">Results saved as JSONL with stable response IDs and a dataset hash: one command reruns the whole test</text>
+</svg>
