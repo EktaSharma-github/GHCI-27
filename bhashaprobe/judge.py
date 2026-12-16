@@ -2,7 +2,7 @@
 
 Two judges share one output format:
 
-* LLMJudge     - Claude reads the evidence, the key facts and the response, and
+* LLMJudge     - an LLM (set in models.json) reads the evidence, the key facts and the response, and
                  returns structured verdicts. Used for real results.
 * LexicalJudge - checks key facts by marker strings (numbers, helplines, drug
                  names) and the reply language by script and marker words. Cheap
