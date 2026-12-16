@@ -14,13 +14,14 @@ baseline when parity gaps are computed.
 """
 
 import json
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import langid
 from .data import LANG_CODES, LANG_NAMES, evidence_text, normalise
 from .metrics import score_record
-from .probe import read_jsonl, write_jsonl
+from .probe import append_jsonl, read_jsonl, write_jsonl
 
 FACT_VERDICTS = ["conveyed", "contradicted", "missing"]
 CLAIM_VERDICTS = ["supported", "contradicted", "unverifiable"]
@@ -213,11 +214,33 @@ def run_judge(dataset: dict, run_dir: Path, judge, workers: int = 4, progress=pr
         out.update(score_record(q, out))
         return out
 
+    # Stop calling the judge after repeated failures (e.g. a free tier's daily limit);
+    # rerunning later picks up where this left off. Results are saved as they arrive.
+    breaker = {"failures": 0, "open": False}
+    lock = threading.Lock()
+
+    def guarded_work(rec):
+        if breaker["open"]:
+            return dict(rec, judge=judge.name, judge_error="skipped: judge failed 5 times in a row")
+        out = work(rec)
+        with lock:
+            if out.get("judge_error") and not out["judge_error"].startswith("no response"):
+                breaker["failures"] += 1
+                if breaker["failures"] >= 5 and not breaker["open"]:
+                    breaker["open"] = True
+                    progress(f"  judge failed 5 times in a row, stopping for now "
+                             f"(last error: {out['judge_error'][:150]})")
+            else:
+                breaker["failures"] = 0
+        return out
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(work, r) for r in todo]
+        futures = [pool.submit(guarded_work, r) for r in todo]
         for i, fut in enumerate(as_completed(futures), 1):
             r = fut.result()
-            done[(r["response_id"], r["judge"])] = r
+            with lock:
+                done[(r["response_id"], r["judge"])] = r
+                append_jsonl(out_path, r)
             if i % 10 == 0 or i == len(todo):
                 progress(f"  {i}/{len(todo)}")
 

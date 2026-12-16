@@ -27,7 +27,7 @@ import time
 from .providers import MODELS_PATH
 
 DEFAULT_JUDGE_MODEL = "claude-opus-5-5"
-MAX_RATE_LIMIT_RETRIES = 6
+MAX_RATE_LIMIT_RETRIES = 4
 
 
 # --------------------------------------------------------------------------- #
@@ -206,7 +206,7 @@ class StructuredLLM:
                 kwargs.update(base_url=self.cfg["base_url"], api_key=key)
                 if self.cfg.get("key_header"):
                     kwargs["default_headers"] = {self.cfg["key_header"]: key}
-            self._client = OpenAI(**kwargs)
+            self._client = OpenAI(timeout=180, max_retries=0, **kwargs)
         else:
             raise ValueError(f"Provider {self.provider!r} can't be used for structured calls")
         return self._client

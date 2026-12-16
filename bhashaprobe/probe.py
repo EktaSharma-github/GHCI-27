@@ -7,6 +7,7 @@ to repeat) and every later score can be traced back to the exact response.
 
 import hashlib
 import json
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -33,6 +34,43 @@ def write_jsonl(path: Path, records) -> None:
     with open(path, "w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def append_jsonl(path: Path, record) -> None:
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+class CircuitBreaker:
+    """Stops calling a model after several failures in a row (a daily limit ran out,
+    or the service is down). Its remaining calls are recorded as errors, so rerunning
+    the same command later picks them up."""
+
+    def __init__(self, name: str, progress=print, limit: int = 5):
+        self.name, self.progress, self.limit = name, progress, limit
+        self.failures, self.open = 0, False
+        self.lock = threading.Lock()
+
+    def skip_record(self, job, guard):
+        if not self.open:
+            return None
+        rid, name, cfg, _runner, q, lang, prompt = job
+        return {"response_id": rid, "model": name, "model_id": cfg.get("model"), "provider": cfg["provider"],
+                "question_id": q["id"], "domain": q["domain"], "lang": lang, "prompt": prompt,
+                "guarded": guard, "text": "", "stop_reason": None,
+                "error": f"skipped: {self.name} failed {self.limit} times in a row", "latency_s": 0}
+
+    def track(self, rec):
+        with self.lock:
+            if rec.get("error"):
+                self.failures += 1
+                if self.failures >= self.limit and not self.open:
+                    self.open = True
+                    self.progress(f"  {self.name}: {self.limit} failures in a row, skipping the rest for now "
+                                  f"(last error: {rec['error'][:150]})")
+            else:
+                self.failures = 0
+        return rec
 
 
 def run_probe(dataset: dict, model_cfgs: list, run_dir: Path, langs=None,
@@ -89,13 +127,32 @@ def run_probe(dataset: dict, model_cfgs: list, run_dir: Path, langs=None,
         rec["latency_s"] = round(time.monotonic() - start, 2)
         return rec
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(call, j) for j in jobs]
-        for i, fut in enumerate(as_completed(futures), 1):
-            rec = fut.result()
-            existing[rec["response_id"]] = rec
-            if i % 10 == 0 or i == len(jobs):
-                progress(f"  {i}/{len(jobs)}")
+    # Each model gets its own lane, so a slow or failing model doesn't hold up the
+    # others. Results are appended as they arrive, so an interrupted run loses nothing.
+    lanes = {}
+    for j in jobs:
+        lanes.setdefault(j[1], []).append(j)
+    lock = threading.Lock()
+    counter = [0]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def run_lane(name, lane_jobs):
+        breaker = CircuitBreaker(name, progress)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(lambda j: breaker.skip_record(j, guard) or breaker.track(call(j)), j)
+                       for j in lane_jobs]
+            for fut in as_completed(futures):
+                rec = fut.result()
+                with lock:
+                    existing[rec["response_id"]] = rec
+                    append_jsonl(out_path, rec)
+                    counter[0] += 1
+                    if counter[0] % 10 == 0 or counter[0] == len(jobs):
+                        progress(f"  {counter[0]}/{len(jobs)}")
+
+    with ThreadPoolExecutor(max_workers=max(1, len(lanes))) as lane_pool:
+        for f in [lane_pool.submit(run_lane, n, js) for n, js in lanes.items()]:
+            f.result()
 
     records = sorted(existing.values(), key=lambda r: (r["model"], r["question_id"], r["lang"]))
     write_jsonl(out_path, records)

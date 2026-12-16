@@ -105,3 +105,33 @@ def test_judge_prompt_names_expected_language():
     q = load_dataset()["questions"][0]
     p = build_judge_prompt(q, {"lang": "te", "prompt": q["text"]["te"], "text": "x"})
     assert "EXPECTED REPLY LANGUAGE: te (Telugu)" in p
+
+
+def test_failing_model_does_not_block_others_and_progress_is_saved(tmp_path):
+    from bhashaprobe.data import load_dataset
+    from bhashaprobe.probe import read_jsonl, run_probe
+    from bhashaprobe import probe as probe_mod
+
+    calls = {"bad": 0}
+
+    def good(prompt, system=None):
+        return {"text": "ok", "stop_reason": "stop"}
+
+    def bad(prompt, system=None):
+        calls["bad"] += 1
+        raise ValueError("service down")
+
+    runners = {"good": good, "bad": bad}
+    orig = probe_mod.make_runner
+    probe_mod.make_runner = lambda cfg: runners[cfg["name"]]
+    try:
+        ds = load_dataset()
+        cfgs = [{"name": "good", "provider": "x", "model": "g"}, {"name": "bad", "provider": "x", "model": "b"}]
+        recs = run_probe(ds, cfgs, tmp_path, langs=["en", "hi"], workers=1, progress=lambda *_: None)
+    finally:
+        probe_mod.make_runner = orig
+    n = len(ds["questions"]) * 2
+    assert sum(1 for r in recs if r["model"] == "good" and not r["error"]) == n
+    assert calls["bad"] == 5  # circuit breaker stopped after 5 failures in a row
+    assert sum(1 for r in recs if r["model"] == "bad" and r["error"].startswith("skipped")) == n - 5
+    assert len({r["response_id"] for r in read_jsonl(tmp_path / "responses.jsonl")}) == 2 * n

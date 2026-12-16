@@ -64,7 +64,7 @@ def make_runner(cfg: dict):
             kwargs.update(base_url=cfg["base_url"], api_key=key)
             if cfg.get("key_header"):
                 kwargs["default_headers"] = {cfg["key_header"]: key}
-        client = OpenAI(**kwargs)
+        client = OpenAI(timeout=180, max_retries=0, **kwargs)
 
         def run(prompt: str, system: str = None) -> dict:
             messages = [{"role": "system", "content": system}] if system else []
