@@ -69,9 +69,15 @@ def make_runner(cfg: dict):
         def run(prompt: str, system: str = None) -> dict:
             messages = [{"role": "system", "content": system}] if system else []
             messages.append({"role": "user", "content": prompt})
-            resp = client.chat.completions.create(model=cfg["model"], messages=messages)
+            resp = client.chat.completions.create(model=cfg["model"], messages=messages,
+                                                  max_tokens=cfg.get("max_tokens", 8000))
             choice = resp.choices[0]
-            return {"text": choice.message.content or "", "stop_reason": choice.finish_reason}
+            text = choice.message.content or ""
+            if not text.strip() and choice.finish_reason == "length":
+                # Reasoning models can spend the whole allowance thinking. That's a setup
+                # problem, not an answer: record it as an error so a rerun retries it.
+                raise RuntimeError("empty answer: the token allowance ran out (raise max_tokens in models.json)")
+            return {"text": text, "stop_reason": choice.finish_reason}
         return run
 
     if provider == "gemini":

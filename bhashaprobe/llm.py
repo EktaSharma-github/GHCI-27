@@ -145,10 +145,14 @@ RETRYABLE_CODES = {429, 500, 502, 503, 504}
 def is_rate_limit(e: Exception) -> bool:
     """Rate limits and temporary server trouble (free tiers are often 'overloaded')."""
     code = getattr(e, "status_code", None) or getattr(e, "code", None) or getattr(e, "status", None)
+    if "Request too large" in str(e):
+        return False
     if code in RETRYABLE_CODES or str(code) in {str(c) for c in RETRYABLE_CODES} | {"RESOURCE_EXHAUSTED",
                                                                                       "UNAVAILABLE"}:
         return True
     s = str(e)
+    if "Request too large" in s:  # permanent for this request: retrying won't help
+        return False
     return ("Error code: 429" in s or "Error code: 503" in s or "RESOURCE_EXHAUSTED" in s
             or "rate limit" in s.lower() or "overloaded" in s.lower())
 
@@ -214,6 +218,9 @@ class StructuredLLM:
     # -- calls ------------------------------------------------------------- #
 
     def call(self, prompt: str, schema: dict, system: str = None, max_tokens: int = 16000) -> dict:
+        # Free tiers count the requested output room against a per-minute token budget,
+        # so a model can cap it (models.json: max_output_tokens).
+        max_tokens = min(max_tokens, self.cfg.get("max_output_tokens", max_tokens))
         if self.provider == "anthropic":
             return with_backoff(lambda: self._anthropic(prompt, schema, system, max_tokens))
         full_prompt = prompt + JSON_INSTRUCTIONS.format(schema=json.dumps(schema, ensure_ascii=False))

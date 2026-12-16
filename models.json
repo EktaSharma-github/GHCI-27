@@ -39,7 +39,9 @@
       "api_key_env": "SARVAM_API_KEY",
       "key_header": "api-subscription-key",
       "enabled": true,
-      "family": "sarvam"
+      "family": "sarvam",
+      "max_tokens": 8000,
+      "_note": "Reasoning model: thinking uses ~2,000 tokens before the answer, so it needs a large max_tokens."
     },
     {
       "name": "gpt-oss-120b",
@@ -71,7 +73,8 @@
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
       "json_mode": "json_object",
-      "_note": "Free on Groq. Not from the same family as any tested model, as long as the qwen3.8-27b test model stays disabled."
+      "_note": "Free on Groq. Not from the same family as any tested model, as long as the qwen3.8-27b test model stays disabled.",
+      "max_output_tokens": 3500
     },
     {
       "name": "mistral-judge",
@@ -81,7 +84,8 @@
       "base_url": "https://api.mistral.ai/v1",
       "api_key_env": "MISTRAL_API_KEY",
       "json_mode": "json_object",
-      "_note": "Mistral's free plan no longer includes API access (Dec 2026): needs pay-as-you-go billing."
+      "_note": "Mistral's free plan no longer includes API access (Dec 2026): needs pay-as-you-go billing.",
+      "max_output_tokens": 3500
     },
     {
       "name": "gemini-judge",
@@ -91,7 +95,8 @@
       "_note": "Free tier, low daily limits. Use as a second judge on the calibration sample, not to judge Gemini's own answers.",
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "api_key_env": "GEMINI_API_KEY",
-      "json_mode": "json_object"
+      "json_mode": "json_object",
+      "max_output_tokens": 3500
     },
     {
       "name": "groq-judge",
@@ -101,7 +106,8 @@
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
       "json_mode": "json_object",
-      "_note": "Same family as the tested gpt-oss-120b model: don't use it to judge that model."
+      "_note": "Same family as the tested gpt-oss-120b model: don't use it to judge that model.",
+      "max_output_tokens": 3500
     },
     {
       "name": "claude-judge",
