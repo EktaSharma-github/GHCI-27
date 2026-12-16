@@ -85,7 +85,7 @@ def test_llm_judge_uses_free_default(monkeypatch):
     from bhashaprobe.judge import LLMJudge
     monkeypatch.setenv("MISTRAL_API_KEY", "dummy")
     j = LLMJudge()
-    assert j.family == "mistral" and j.name == "llm:mistral-large-latest"
+    assert j.family == "mistral" and j.name == "llm:mistral-medium-latest"
     j.llm._client = FakeChat([json.dumps(GOOD)])
     q = {"id": "q", "evidence": [], "text": {"en": "?"}, "key_facts": [
         {"id": "f1", "type": "fact", "critical": True, "statement": "s", "match_any": []},
