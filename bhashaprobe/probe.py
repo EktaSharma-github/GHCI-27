@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .providers import MockModel, make_runner
+from .llm import with_backoff
 
 
 def response_id(model_name: str, model_id: str, question_id: str, lang: str, prompt: str) -> str:
@@ -77,7 +78,7 @@ def run_probe(dataset: dict, model_cfgs: list, run_dir: Path, langs=None,
         }
         start = time.monotonic()
         try:
-            out = runner(prompt)
+            out = with_backoff(lambda: runner(prompt))
             rec["text"] = out["text"]
             rec["stop_reason"] = out.get("stop_reason")
             if "guard" in out:

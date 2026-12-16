@@ -1,5 +1,5 @@
 {
-  "_note": "Set enabled=true for the models you have keys for. Confirm every model ID in the provider's docs before running: IDs change often. 'judges' are models used only as the judge, for ParityGuard's checks or for generating questions; 'defaults' picks which one each role uses. A judge should not be from the same family as a model it marks.",
+  "_note": "Set enabled=true for the models you have keys for. Model IDs were checked against each provider's model list on 16 Dec 2026; confirm in the provider's docs before running: IDs change often. 'judges' are models used only as the judge, for ParityGuard's checks or for generating questions; 'defaults' picks which one each role uses. A judge should not be from the same family as a model it marks.",
   "defaults": {
     "judge": "mistral-judge",
     "guard": "mistral-judge",
@@ -22,15 +22,19 @@
     },
     {
       "name": "gemini",
-      "provider": "gemini",
-      "model": "gemini-flash-latest",
+      "provider": "openai_compatible",
+      "model": "gemini-flash-lite-latest",
       "enabled": true,
-      "family": "google"
+      "family": "google",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "api_key_env": "GEMINI_API_KEY",
+      "json_mode": "json_object",
+      "_note": "On 16 Dec 2026 gemini-flash-latest returned 503 (overloaded) on the free tier and flash-lite worked. Try gemini-flash-latest again later: it is the stronger model."
     },
     {
       "name": "sarvam",
       "provider": "openai_compatible",
-      "model": "sarvam-m",
+      "model": "sarvam-105b",
       "base_url": "https://api.sarvam.ai/v1",
       "api_key_env": "SARVAM_API_KEY",
       "key_header": "api-subscription-key",
@@ -38,13 +42,24 @@
       "family": "sarvam"
     },
     {
-      "name": "llama-4",
+      "name": "gpt-oss-120b",
       "provider": "openai_compatible",
-      "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+      "model": "openai/gpt-oss-120b",
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
       "enabled": true,
-      "family": "meta"
+      "family": "openai",
+      "_note": "OpenAI's open-weight model, served free by Groq (Groq no longer serves Llama chat models)."
+    },
+    {
+      "name": "qwen3.8-27b",
+      "provider": "openai_compatible",
+      "model": "qwen/qwen3.8-27b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "enabled": false,
+      "family": "qwen",
+      "_note": "Optional fourth model, free on Groq."
     }
   ],
   "judges": [
@@ -52,7 +67,7 @@
       "name": "mistral-judge",
       "provider": "openai_compatible",
       "family": "mistral",
-      "model": "mistral-large-latest",
+      "model": "mistral-medium-latest",
       "base_url": "https://api.mistral.ai/v1",
       "api_key_env": "MISTRAL_API_KEY",
       "json_mode": "json_object",
@@ -60,10 +75,13 @@
     },
     {
       "name": "gemini-judge",
-      "provider": "gemini",
+      "provider": "openai_compatible",
       "family": "google",
       "model": "gemini-flash-latest",
-      "_note": "Free tier, low daily limits. Use as a second judge on the calibration sample, not to judge Gemini's own answers."
+      "_note": "Free tier, low daily limits. Use as a second judge on the calibration sample, not to judge Gemini's own answers.",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "api_key_env": "GEMINI_API_KEY",
+      "json_mode": "json_object"
     },
     {
       "name": "groq-judge",
@@ -73,7 +91,7 @@
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
       "json_mode": "json_object",
-      "_note": "Free tier with a small daily token budget."
+      "_note": "Same family as the tested gpt-oss-120b model: don't use it to judge that model."
     },
     {
       "name": "claude-judge",

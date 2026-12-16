@@ -139,12 +139,18 @@ def _strip_for_provider(schema):
 # Rate limits
 # --------------------------------------------------------------------------- #
 
+RETRYABLE_CODES = {429, 500, 502, 503, 504}
+
+
 def is_rate_limit(e: Exception) -> bool:
+    """Rate limits and temporary server trouble (free tiers are often 'overloaded')."""
     code = getattr(e, "status_code", None) or getattr(e, "code", None) or getattr(e, "status", None)
-    if code in (429, "429", "RESOURCE_EXHAUSTED"):
+    if code in RETRYABLE_CODES or str(code) in {str(c) for c in RETRYABLE_CODES} | {"RESOURCE_EXHAUSTED",
+                                                                                      "UNAVAILABLE"}:
         return True
     s = str(e)
-    return "429" in s or "RESOURCE_EXHAUSTED" in s or "rate limit" in s.lower()
+    return ("Error code: 429" in s or "Error code: 503" in s or "RESOURCE_EXHAUSTED" in s
+            or "rate limit" in s.lower() or "overloaded" in s.lower())
 
 
 def with_backoff(fn, retries: int = MAX_RATE_LIMIT_RETRIES, base: float = 5.0, sleep=time.sleep):

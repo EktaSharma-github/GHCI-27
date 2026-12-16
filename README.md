@@ -47,7 +47,7 @@ Everything can run on free tiers. Limits change often, so check each provider's 
 
 | Role | Default | Key | Notes |
 |---|---|---|---|
-| Models tested | Gemini, Llama (via Groq), Sarvam | `GEMINI_API_KEY`, `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
+| Models tested | Gemini, gpt-oss-120b (via Groq), Sarvam 105B | `GEMINI_API_KEY`, `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
 | Judge, ParityGuard checks, question generator | `mistral-judge` (Mistral's free Experiment plan) | `MISTRAL_API_KEY` | Not from the same family as any tested model |
 | Second judge, for the calibration sample | `gemini-judge` | `GEMINI_API_KEY` | Free, low daily limits |
 | Paid alternative | `claude-judge` | `ANTHROPIC_API_KEY` | Most reliable structured output |
