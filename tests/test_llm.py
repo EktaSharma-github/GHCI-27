@@ -83,9 +83,9 @@ def test_openai_compatible_judge_gives_up_after_retry(monkeypatch):
 
 def test_llm_judge_uses_free_default(monkeypatch):
     from bhashaprobe.judge import LLMJudge
-    monkeypatch.setenv("MISTRAL_API_KEY", "dummy")
+    monkeypatch.setenv("GROQ_API_KEY", "dummy")
     j = LLMJudge()
-    assert j.family == "mistral" and j.name == "llm:mistral-medium-latest"
+    assert j.family == "qwen" and j.name == "llm:qwen/qwen3.8-27b"
     j.llm._client = FakeChat([json.dumps(GOOD)])
     q = {"id": "q", "evidence": [], "text": {"en": "?"}, "key_facts": [
         {"id": "f1", "type": "fact", "critical": True, "statement": "s", "match_any": []},

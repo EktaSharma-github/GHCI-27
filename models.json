@@ -1,9 +1,9 @@
 {
   "_note": "Set enabled=true for the models you have keys for. Model IDs were checked against each provider's model list on 16 Dec 2026; confirm in the provider's docs before running: IDs change often. 'judges' are models used only as the judge, for ParityGuard's checks or for generating questions; 'defaults' picks which one each role uses. A judge should not be from the same family as a model it marks.",
   "defaults": {
-    "judge": "mistral-judge",
-    "guard": "mistral-judge",
-    "generate": "mistral-judge"
+    "judge": "qwen-judge",
+    "guard": "qwen-judge",
+    "generate": "qwen-judge"
   },
   "models": [
     {
@@ -64,6 +64,16 @@
   ],
   "judges": [
     {
+      "name": "qwen-judge",
+      "provider": "openai_compatible",
+      "family": "qwen",
+      "model": "qwen/qwen3.8-27b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "json_mode": "json_object",
+      "_note": "Free on Groq. Not from the same family as any tested model, as long as the qwen3.8-27b test model stays disabled."
+    },
+    {
       "name": "mistral-judge",
       "provider": "openai_compatible",
       "family": "mistral",
@@ -71,7 +81,7 @@
       "base_url": "https://api.mistral.ai/v1",
       "api_key_env": "MISTRAL_API_KEY",
       "json_mode": "json_object",
-      "_note": "Free 'Experiment' plan; requests may be used for training (fine: our prompts are public questions)."
+      "_note": "Mistral's free plan no longer includes API access (Dec 2026): needs pay-as-you-go billing."
     },
     {
       "name": "gemini-judge",

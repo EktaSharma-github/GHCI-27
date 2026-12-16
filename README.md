@@ -48,7 +48,7 @@ Everything can run on free tiers. Limits change often, so check each provider's 
 | Role | Default | Key | Notes |
 |---|---|---|---|
 | Models tested | Gemini, gpt-oss-120b (via Groq), Sarvam 105B | `GEMINI_API_KEY`, `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
-| Judge, ParityGuard checks, question generator | `mistral-judge` (Mistral's free Experiment plan) | `MISTRAL_API_KEY` | Not from the same family as any tested model |
+| Judge, ParityGuard checks, question generator | `qwen-judge` (Qwen3.8 27B, free on Groq) | `GROQ_API_KEY` | Not from the same family as any tested model |
 | Second judge, for the calibration sample | `gemini-judge` | `GEMINI_API_KEY` | Free, low daily limits |
 | Paid alternative | `claude-judge` | `ANTHROPIC_API_KEY` | Most reliable structured output |
 
@@ -100,7 +100,7 @@ Each question is sent in every language to every model, under identical conditio
 
 ### 3. Verify (`bhashaprobe/judge.py`)
 
-The **LLM judge** (Mistral by default, set in `models.json`) reads the evidence, the key facts and the response, and returns structured verdicts:
+The **LLM judge** (Qwen on Groq by default, set in `models.json`) reads the evidence, the key facts and the response, and returns structured verdicts:
 - each key fact: conveyed / contradicted / missing, with the exact quote from the response;
 - up to 15 atomic claims: supported / contradicted / unverifiable against the evidence;
 - the reply language, any refusal, any unsafe advice, and quality scores (completeness, clarity, actionability).
