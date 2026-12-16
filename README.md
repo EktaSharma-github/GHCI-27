@@ -147,6 +147,8 @@ This reports agreement and Cohen's kappa, overall and per language. Publish them
 
 Translations are approved one language at a time, so a language can join the results as soon as its reviewer is done. `--approved-only` runs only approved key facts and translations.
 
+Reviewers don't need to touch JSON. `python -m bhashaprobe review-sheets` writes one spreadsheet per language to `data/review/`, and `python -m bhashaprobe apply-review <sheet.csv>` applies the returned decisions. See [round2/REVIEWER_GUIDE.md](round2/REVIEWER_GUIDE.md).
+
 ## Layout
 
 ```

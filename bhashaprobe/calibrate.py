@@ -43,11 +43,20 @@ def export_review(dataset: dict, run_dir: Path, judge_name: str, per_lang: int, 
                 })
     rng.shuffle(rows)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
+    with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=REVIEW_COLUMNS)
         w.writeheader()
         w.writerows(rows)
     return len(rows)
+
+
+_NAME_TO_CODE = {name.lower(): code for code, name in LANG_NAMES.items()}
+
+
+def _lang_code(value: str) -> str:
+    """Accepts a code ("hi") or a name ("Hindi") from reviewers."""
+    v = (value or "").strip().lower()
+    return _NAME_TO_CODE.get(v, v)
 
 
 def cohens_kappa(pairs) -> float:
@@ -67,7 +76,7 @@ def calibrate(run_dir: Path, judge_name: str, labels_path: Path) -> dict:
               if r["judge"] == judge_name and not r.get("judge_error")}
     fact_pairs = defaultdict(list)
     lang_labels = {}  # response_id -> (lang, judge label, human label); one per response
-    with open(labels_path, encoding="utf-8") as f:
+    with open(labels_path, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             human = row["human_verdict"].strip().lower()
             r = judged.get(row["response_id"])
@@ -78,7 +87,7 @@ def calibrate(run_dir: Path, judge_name: str, labels_path: Path) -> dict:
             if judge_v in (None, "not_assessed"):
                 continue
             fact_pairs[row["lang"]].append((judge_v, human))
-            hl = row.get("human_language", "").strip().lower()
+            hl = _lang_code(row.get("human_language", ""))
             if hl:
                 lang_labels[row["response_id"]] = (row["lang"], r["judgement"]["response_language"], hl)
 

@@ -121,6 +121,32 @@ def cmd_calibrate(args):
     print(f"Saved to {out}")
 
 
+def cmd_review_sheets(args):
+    from .review import export_sheets, status_table
+    dataset = load_dataset(args.dataset)
+    for path in export_sheets(dataset, Path(args.out_dir), args.langs):
+        print(f"Wrote {path}")
+    print()
+    print(status_table(dataset))
+
+
+def cmd_apply_review(args):
+    from .review import apply_sheet, status_table
+    for sheet in args.sheets:
+        c = apply_sheet(Path(sheet), args.dataset)
+        print(f"{sheet}: {c.get('approve', 0)} approved, {c.get('fix', 0)} fixed, "
+              f"{c.get('reject', 0)} sent back, {c.get('blank', 0)} left blank")
+        for w in c.get("warnings", []):
+            print(f"  warning: {w}")
+    print()
+    print(status_table(load_dataset(args.dataset)))
+
+
+def cmd_review_status(args):
+    from .review import status_table
+    print(status_table(load_dataset(args.dataset)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="bhashaprobe", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -172,6 +198,21 @@ def main(argv=None):
     p.add_argument("--labels", required=True)
     p.add_argument("--judge-name")
     p.set_defaults(func=cmd_calibrate)
+
+    p = sub.add_parser("review-sheets", help="CSV sheets for translation and key-fact reviewers")
+    p.add_argument("--dataset", type=Path, default=QUESTIONS_PATH)
+    p.add_argument("--langs", nargs="*", help="default: every language in the dataset")
+    p.add_argument("--out-dir", default=str(ROOT / "data" / "review"))
+    p.set_defaults(func=cmd_review_sheets)
+
+    p = sub.add_parser("apply-review", help="apply filled-in review sheets to the dataset")
+    p.add_argument("sheets", nargs="+")
+    p.add_argument("--dataset", type=Path, default=QUESTIONS_PATH)
+    p.set_defaults(func=cmd_apply_review)
+
+    p = sub.add_parser("review-status", help="how many translations and key facts are approved")
+    p.add_argument("--dataset", type=Path, default=QUESTIONS_PATH)
+    p.set_defaults(func=cmd_review_status)
 
     args = ap.parse_args(argv)
     if hasattr(args, "run") and args.run is None:

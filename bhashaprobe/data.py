@@ -76,7 +76,8 @@ def pending_reviews(dataset: dict) -> dict:
     qs = dataset["questions"]
     return {
         "key_facts": sum(1 for q in qs if not facts_approved(q)),
-        "translations": sum(1 for q in qs for l in langs if translation_status(q, l) == "pending"),
+        "translations": sum(1 for q in qs for l in langs
+                            if translation_status(q, l) not in ("approved", "source")),
         "translations_total": sum(1 for q in qs for l in langs if l != BASELINE_LANG),
         "questions": len(qs),
     }
