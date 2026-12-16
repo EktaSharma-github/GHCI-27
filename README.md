@@ -47,10 +47,11 @@ Everything can run on free tiers. Limits change often, so check each provider's 
 
 | Role | Default | Key | Notes |
 |---|---|---|---|
-| Models tested | Gemini, gpt-oss-120b (via Groq), Sarvam 105B | `GEMINI_API_KEY`, `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
-| Judge, ParityGuard checks, question generator | `qwen-judge` (Qwen3.8 27B, free on Groq) | `GROQ_API_KEY` | Not from the same family as any tested model |
-| Second judge, for the calibration sample | `gemini-judge` | `GEMINI_API_KEY` | Free, low daily limits |
+| Models tested | gpt-oss-120b and Qwen3.8 27B (both free on Groq), Sarvam 105B | `GROQ_API_KEY`, `SARVAM_API_KEY` | Free tiers or signup credits |
+| Judge, ParityGuard checks, question generator | `gemini-judge` (Gemini Flash-Lite) | `GEMINI_API_KEY` | Free. Google isn't one of the tested model families |
 | Paid alternative | `claude-judge` | `ANTHROPIC_API_KEY` | Most reliable structured output |
+
+Free-tier limits seen in December 2026: Groq allows about 100 requests a day per model, so large runs take several days (rerun the same command each day; finished calls are skipped). Sarvam 105B is a reasoning model and needs a large `max_tokens`.
 
 1. Set the keys you have. In `models.json`, set `enabled: true` for the models to test, and **confirm each model ID** in the provider's docs.
 2. Change the judge in `models.json` → `defaults`, or per run with `--judge-model <name>`.
@@ -100,10 +101,10 @@ Each question is sent in every language to every model, under identical conditio
 
 ### 3. Verify (`bhashaprobe/judge.py`)
 
-The **LLM judge** (Qwen on Groq by default, set in `models.json`) reads the evidence, the key facts and the response, and returns structured verdicts:
+The **LLM judge** (Gemini Flash-Lite by default, set in `models.json`) reads the evidence, the key facts and the response, and returns structured verdicts:
 - each key fact: conveyed / contradicted / missing, with the exact quote from the response;
 - up to 15 atomic claims: supported / contradicted / unverifiable against the evidence;
-- the reply language, any refusal, any unsafe advice, and quality scores (completeness, clarity, actionability).
+- the reply language (when the rule-based detector is sure a reply is in a different script, such as Hindi in Devanagari rather than Hinglish in Latin letters, the detector decides), any refusal, any unsafe advice, and quality scores (completeness, clarity, actionability).
 
 The **lexical judge** is a cheap deterministic baseline. It checks facts with fixed markers (amounts, helplines, drug names) and detects the reply language from its script and marker words.
 

@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import langid
-from .data import LANG_CODES, LANG_NAMES, evidence_text, normalise
+from .data import LANG_CODES, LANG_NAMES, LANGUAGES, evidence_text, normalise
 from .metrics import score_record
 from .probe import append_jsonl, read_jsonl, write_jsonl
 
@@ -127,6 +127,11 @@ RESPONSE TO JUDGE:
 >>>"""
 
 
+def script_of(lang):
+    entry = LANGUAGES.get(lang)
+    return entry[1] if entry else None
+
+
 class LLMJudge:
     def __init__(self, model: str = None, effort: str = "medium"):
         from .llm import DEFAULT_JUDGE_MODEL, StructuredLLM, default_llm
@@ -145,7 +150,16 @@ class LLMJudge:
                                 "note": "judge returned no verdict for this fact"})
             for f in question["key_facts"]
         ]
-        out["langid"] = langid.detect(record["text"])["lang"]
+        det = langid.detect(record["text"])
+        out["langid"] = det["lang"]
+        # Which script a reply is written in is a fact, not a judgement: if the rule-based
+        # detector is confident and puts the reply in a different script from the judge's
+        # answer (say, Hindi in Devanagari vs Hinglish in Latin letters), trust the detector.
+        jl = out.get("response_language")
+        if (det["confidence"] == "high" and script_of(det["lang"]) and script_of(jl)
+                and script_of(det["lang"]) != script_of(jl)):
+            out["response_language_judge"] = jl
+            out["response_language"] = det["lang"]
         return out
 
 

@@ -83,9 +83,9 @@ def test_openai_compatible_judge_gives_up_after_retry(monkeypatch):
 
 def test_llm_judge_uses_free_default(monkeypatch):
     from bhashaprobe.judge import LLMJudge
-    monkeypatch.setenv("GROQ_API_KEY", "dummy")
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
     j = LLMJudge()
-    assert j.family == "qwen" and j.name == "llm:qwen/qwen3.8-27b"
+    assert j.family == "google" and j.name == "llm:gemini-flash-lite-latest"
     j.llm._client = FakeChat([json.dumps(GOOD)])
     q = {"id": "q", "evidence": [], "text": {"en": "?"}, "key_facts": [
         {"id": "f1", "type": "fact", "critical": True, "statement": "s", "match_any": []},
@@ -101,3 +101,19 @@ def test_self_judged_models_flags_same_family(tmp_path):
     write_jsonl(tmp_path / "responses.jsonl", [{"model": "gemini"}, {"model": "gemini+guard"}, {"model": "sarvam"}])
     assert self_judged_models(tmp_path, SimpleNamespace(family="google")) == ["gemini"]
     assert self_judged_models(tmp_path, SimpleNamespace(family="mistral")) == []
+
+
+def test_script_detector_overrides_judge_on_script(monkeypatch):
+    from bhashaprobe.judge import LLMJudge
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    monkeypatch.setattr("bhashaprobe.judge.build_judge_prompt", lambda q, r: "prompt")
+    q = {"id": "q", "evidence": [], "text": {"en": "?"}, "key_facts": [
+        {"id": "f1", "type": "fact", "critical": True, "statement": "s", "match_any": []}]}
+    hindi = "पीएम किसान योजना में किसानों को हर साल छह हजार रुपये मिलते हैं और यह पैसा सीधे बैंक खाते में आता है।"
+    j = LLMJudge()
+    j.llm._client = FakeChat([json.dumps(dict(GOOD, response_language="hinglish"))])
+    out = j.judge(q, {"text": hindi, "lang": "hinglish"})
+    assert out["response_language"] == "hi" and out["response_language_judge"] == "hinglish"
+    # same script (Hindi vs Maithili): the judge's call stands
+    j.llm._client = FakeChat([json.dumps(dict(GOOD, response_language="mai"))])
+    assert j.judge(q, {"text": hindi, "lang": "mai"})["response_language"] == "mai"

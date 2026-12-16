@@ -1,9 +1,9 @@
 {
   "_note": "Set enabled=true for the models you have keys for. Model IDs were checked against each provider's model list on 16 Dec 2026; confirm in the provider's docs before running: IDs change often. 'judges' are models used only as the judge, for ParityGuard's checks or for generating questions; 'defaults' picks which one each role uses. A judge should not be from the same family as a model it marks.",
   "defaults": {
-    "judge": "qwen-judge",
-    "guard": "qwen-judge",
-    "generate": "qwen-judge"
+    "judge": "gemini-judge",
+    "guard": "gemini-judge",
+    "generate": "gemini-judge"
   },
   "models": [
     {
@@ -24,12 +24,12 @@
       "name": "gemini",
       "provider": "openai_compatible",
       "model": "gemini-flash-lite-latest",
-      "enabled": true,
+      "enabled": false,
       "family": "google",
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "api_key_env": "GEMINI_API_KEY",
       "json_mode": "json_object",
-      "_note": "On 16 Dec 2026 gemini-flash-latest returned 503 (overloaded) on the free tier and flash-lite worked. Try gemini-flash-latest again later: it is the stronger model."
+      "_note": "Gemini is now the judge, so it is not tested (a judge must not mark its own family)."
     },
     {
       "name": "sarvam",
@@ -59,9 +59,10 @@
       "model": "qwen/qwen3.8-27b",
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
-      "enabled": false,
+      "enabled": true,
       "family": "qwen",
-      "_note": "Optional fourth model, free on Groq."
+      "_note": "Alibaba's open model, free on Groq.",
+      "max_tokens": 4000
     }
   ],
   "judges": [
@@ -73,7 +74,7 @@
       "base_url": "https://api.groq.com/openai/v1",
       "api_key_env": "GROQ_API_KEY",
       "json_mode": "json_object",
-      "_note": "Free on Groq. Not from the same family as any tested model, as long as the qwen3.8-27b test model stays disabled.",
+      "_note": "Free on Groq but only ~100 requests/day and 1,000 output tokens/minute: too slow to be the main judge. Also a tested model now.",
       "max_output_tokens": 3500
     },
     {
@@ -91,8 +92,8 @@
       "name": "gemini-judge",
       "provider": "openai_compatible",
       "family": "google",
-      "model": "gemini-flash-latest",
-      "_note": "Free tier, low daily limits. Use as a second judge on the calibration sample, not to judge Gemini's own answers.",
+      "model": "gemini-flash-lite-latest",
+      "_note": "Free. Flash-Lite answers in a few seconds; Flash was often overloaded (503) on the free tier in Dec 2026.",
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "api_key_env": "GEMINI_API_KEY",
       "json_mode": "json_object",
