@@ -135,3 +135,12 @@ def test_failing_model_does_not_block_others_and_progress_is_saved(tmp_path):
     assert calls["bad"] == 5  # circuit breaker stopped after 5 failures in a row
     assert sum(1 for r in recs if r["model"] == "bad" and r["error"].startswith("skipped")) == n - 5
     assert len({r["response_id"] for r in read_jsonl(tmp_path / "responses.jsonl")}) == 2 * n
+
+
+def test_cut_off_answers_are_errors_not_results():
+    from bhashaprobe.providers import check_complete
+    for reason in ("length", "max_tokens", "FinishReason.MAX_TOKENS"):
+        with pytest.raises(RuntimeError, match="cut off"):
+            check_complete("half an ans", reason)
+    for reason in ("stop", "end_turn", "FinishReason.STOP", None):
+        check_complete("a full answer.", reason)

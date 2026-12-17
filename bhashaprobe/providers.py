@@ -31,6 +31,21 @@ def load_model_configs(path: Path = MODELS_PATH, names=None, mock: bool = False)
     return [c for c in cfgs if c.get("enabled")]
 
 
+TRUNCATED_STOP_REASONS = {"length", "max_tokens", "MAX_TOKENS", "FinishReason.MAX_TOKENS"}
+
+
+def check_complete(text: str, stop_reason) -> None:
+    """Refuse an answer that was cut off at the token limit.
+
+    A cut-off answer is a limit we set, not the model's real answer, and scoring it
+    would blame the model for our cap (reasoning models can spend much of the
+    allowance thinking). Raising makes the probe record an error, which a rerun retries.
+    """
+    if stop_reason is not None and str(stop_reason) in TRUNCATED_STOP_REASONS:
+        raise RuntimeError(f"answer cut off at the token limit after {len(text)} characters "
+                           "(raise max_tokens in models.json)")
+
+
 def make_runner(cfg: dict):
     provider = cfg["provider"]
 
@@ -51,6 +66,7 @@ def make_runner(cfg: dict):
                 kwargs["system"] = system
             resp = client.messages.create(**kwargs)
             text = "".join(b.text for b in resp.content if b.type == "text")
+            check_complete(text, resp.stop_reason)
             return {"text": text, "stop_reason": resp.stop_reason}
         return run
 
@@ -73,10 +89,7 @@ def make_runner(cfg: dict):
                                                   max_tokens=cfg.get("max_tokens", 8000))
             choice = resp.choices[0]
             text = choice.message.content or ""
-            if not text.strip() and choice.finish_reason == "length":
-                # Reasoning models can spend the whole allowance thinking. That's a setup
-                # problem, not an answer: record it as an error so a rerun retries it.
-                raise RuntimeError("empty answer: the token allowance ran out (raise max_tokens in models.json)")
+            check_complete(text, choice.finish_reason)
             return {"text": text, "stop_reason": choice.finish_reason}
         return run
 
@@ -89,6 +102,7 @@ def make_runner(cfg: dict):
             config = types.GenerateContentConfig(system_instruction=system) if system else None
             resp = client.models.generate_content(model=cfg["model"], contents=prompt, config=config)
             reason = str(resp.candidates[0].finish_reason) if getattr(resp, "candidates", None) else None
+            check_complete(resp.text or "", reason)
             return {"text": resp.text or "", "stop_reason": reason}
         return run
 
