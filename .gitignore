@@ -1,4 +1,6 @@
-results/
+results/*
+!results/pilot-0-dryrun/
+results/pilot-0-dryrun/backup-*/
 __pycache__/
 .pytest_cache/
 data/gold/review_sheet*.csv
