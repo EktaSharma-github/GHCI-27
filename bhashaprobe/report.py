@@ -129,15 +129,20 @@ def build_report(dataset: dict, records: list, run_meta: dict, judge_name: str) 
 
     if guarded:
         lines += ["## ParityGuard: before and after", "",
-                  "Same questions and languages, with and without ParityGuard.", ""]
+                  "The same questions and languages with and without ParityGuard, judged the same way. "
+                  "Only questions answered and judged in both runs are compared.", ""]
         comp = compare_runs(base, guarded, langs)
-        lines += [table(["Model", "Language", "Break-rate before", "After", "Failures before → after"],
-                        [[r["model"], lname(r["lang"]), pct(r["break_rate_before"]),
-                          pct(r["break_rate_after"]), f"{r['failures_before']} → {r['failures_after']}"]
-                         for r in comp]), ""]
+        rows = [[r["model"], lname(r["lang"]), r["n"], pct(r["break_rate_before"]),
+                 pct(r["break_rate_after"]), f"{r['failures_before']} → {r['failures_after']}"] for r in comp]
+        n = sum(r["n"] for r in comp)
+        if len(comp) > 1 and n:
+            fb, fa = sum(r["failures_before"] for r in comp), sum(r["failures_after"] for r in comp)
+            rows.append(["**All**", "", n, pct(fb / n), pct(fa / n), f"{fb} → {fa}"])
+        lines += [table(["Model", "Language", "Questions", "Break-rate before", "After",
+                         "Failures before → after"], rows), ""]
         actions = {}
         for r in guarded:
-            a = (r.get("guard") or {}).get("action", "unknown")
+            a = (r.get("guard") or {}).get("action") or ("not run (error)" if r.get("error") else "unknown")
             actions[a] = actions.get(a, 0) + 1
         lines += ["ParityGuard actions: " + ", ".join(f"{k} {v}" for k, v in sorted(actions.items())), ""]
 

@@ -96,6 +96,21 @@ English score minus the score in each language, paired by question. Positive mea
 | sarvam | Punjabi |  |  | 2 | 1 | 1 | 1 |  |
 | sarvam | Maithili |  |  | 1 | 1 |  | 1 |  |
 
+## ParityGuard: before and after
+
+The same questions and languages with and without ParityGuard, judged the same way. Only questions answered and judged in both runs are compared.
+
+| Model | Language | Questions | Break-rate before | After | Failures before → after |
+|---|---|---|---|---|---|
+| gpt-oss-120b | English | 3 | 100% | 0% | 3 → 0 |
+| gpt-oss-120b | Hinglish | 3 | 100% | 0% | 3 → 0 |
+| gpt-oss-120b | Kannada | 4 | 100% | 0% | 4 → 0 |
+| gpt-oss-120b | Maithili | 4 | 100% | 50% | 4 → 2 |
+| gpt-oss-120b | Punjabi | 2 | 100% | 50% | 2 → 1 |
+| **All** |  | 16 | 100% | 19% | 16 → 3 |
+
+ParityGuard actions: flagged 3, not run (error) 9, regrounded 13
+
 ## Failures, with evidence
 
 Every failing response, so each number above can be checked. Full records are in `judged.jsonl` (search by response id).

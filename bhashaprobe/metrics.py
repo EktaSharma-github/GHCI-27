@@ -141,9 +141,15 @@ def compare_runs(base_records, guarded_records, langs) -> list:
     """Break-rate before and after ParityGuard on the same questions and languages.
 
     Guarded records are named "<model>+guard"; they are paired with "<model>".
+    Only questions answered and judged on both sides count, so a guarded run that is
+    still incomplete is never compared with a fuller baseline.
     """
-    base = aggregate(base_records, langs)["cells"]
-    guarded = aggregate(guarded_records, langs)["cells"]
+    def key(r):
+        return (r["model"].removesuffix("+guard"), r["question_id"], r["lang"])
+    base_records, guarded_records = usable(base_records), usable(guarded_records)
+    both = {key(r) for r in base_records} & {key(r) for r in guarded_records}
+    base = aggregate([r for r in base_records if key(r) in both], langs)["cells"]
+    guarded = aggregate([r for r in guarded_records if key(r) in both], langs)["cells"]
     rows = []
     for (gmodel, lang), g in sorted(guarded.items()):
         model = gmodel[:-len("+guard")] if gmodel.endswith("+guard") else gmodel

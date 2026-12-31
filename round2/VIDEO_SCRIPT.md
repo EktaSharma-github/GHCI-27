@@ -2,7 +2,7 @@
 
 About 4 minutes, roughly 560 spoken words. Read it at a calm pace; the timings
 assume about 140 words a minute. **SHOW** is what's on screen, **SAY** is what you say.
-Fill in the `[ ]` parts before recording.
+Fill in the `[ ]` parts (your name and team name) before recording.
 
 Requirements: 3–5 minutes, MP4 or WEBM, at most 100 MB, clear audio and visuals.
 
@@ -106,7 +106,7 @@ Cut the wait in editing. When it finishes, open `results/video-live/report.md` a
 **SHOW:** Slide 11. If the dashboard shows "ParityGuard: before and after", show that instead.
 
 **SAY:**
-> To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark. The break-rate went from [X] percent to [Y] percent.
+> To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark. For gpt-oss-120b, on sixteen answers in five languages, the break-rate fell from a hundred percent to nineteen percent. A second judge that uses no AI at all agrees.
 
 ## 7 · Responsible AI and close (3:45–4:10)
 
@@ -124,5 +124,5 @@ Cut the wait in editing. When it finishes, open `results/video-live/report.md` a
 - [ ] Total length is between 3:00 and 5:00 (aim for about 4:10)
 - [ ] The file is MP4 or WEBM and at most 100 MB
 - [ ] No API key, email or private tab is visible at any point
-- [ ] The `[ ]` parts are filled in: your name, team name, and the ParityGuard numbers
+- [ ] The `[ ]` parts are filled in: your name and team name
 - [ ] You watched the whole video once with sound

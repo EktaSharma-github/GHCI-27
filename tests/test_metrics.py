@@ -101,3 +101,11 @@ def test_approved_only_filters_per_language(tmp_path):
 def test_spanish_number_format():
     assert normalise("6.000 rupias") == "6000 rupias"
     assert normalise("tasa de 8.2%") == "tasa de 8.2%"
+
+
+def test_compare_runs_only_counts_questions_on_both_sides():
+    base = [rec("mai", qid="q1", f1="missing"), rec("mai", qid="q2", f1="missing")]
+    guarded = [dict(rec("mai", qid="q1", model="m+guard"), guarded=True)]
+    rows = compare_runs(base, guarded, ["mai"])
+    assert rows[0]["n"] == 1
+    assert rows[0]["failures_before"] == 1 and rows[0]["failures_after"] == 0
