@@ -1,71 +1,251 @@
 1
-00:00:00,350 --> 00:00:12,122
-If you ask an AI chatbot about a government scheme in English, you might get a good answer. Ask the same question in Maithili, and you might not. We built BhashaProbe to measure that gap, with evidence.
+00:00:00,500 --> 00:00:03,106
+Ask an AI chatbot about a government scheme in
 
 2
-00:00:13,022 --> 00:00:26,602
-In our pilot, gpt-oss 120b scored thirty points lower in Maithili than in English, on the same questions. It answered every Hinglish question in Hindi script. And safety warnings it gave in English went missing.
+00:00:03,106 --> 00:00:05,769
+English, and you'll probably get a good answer.
 
 3
-00:00:27,502 --> 00:00:50,824
-BhashaProbe is three things. An adversary that asks the same question in ten languages: English, Hindi, Hinglish, Marathi, Bengali, Telugu, Kannada, Punjabi, Maithili, and Spanish as a control. A verifier that checks every answer against official evidence, not against English. And a fix, ParityGuard, which we measure with the same test.
+00:00:06,089 --> 00:00:10,975
+Ask the same question in Maithili, and you might get a wrong one, or an unsafe one.
 
 4
-00:00:51,724 --> 00:01:08,234
-Probe sends each question to the models we test: gpt-oss 120b and 20b, and Sarvam 105B, which is built for Indian languages. Verify uses Gemini Flash Lite as the judge, from a different model family than all of them, plus a script detector.
+00:00:11,295 --> 00:00:13,919
+BhashaProbe measures that gap, with evidence.
 
 5
-00:01:09,134 --> 00:01:24,810
-The ground truth is official sources, like the PM-KISAN portal, and WHO health guidance. Each question has key facts, marked as facts or safety advice. Native speakers review the translations, and until they approve them, results are marked provisional.
+00:00:14,969 --> 00:00:19,110
+In our pilot, gpt-oss-120b scored 30 points lower in
 
 6
-00:01:25,710 --> 00:01:40,490
-Let's run it live. This sends five questions to gpt-oss 120b in English and in Maithili, then judges every answer against the evidence. Each answer is saved with its prompt, time and stop reason, and the run ends by writing a scorecard.
+00:00:19,110 --> 00:00:23,331
+Maithili than in English, on the very same questions.
 
 7
-00:01:41,390 --> 00:02:00,600
-In this run, nine of ten answers failed at least one check. The biggest gap was safety: Maithili scored thirty-three points below English. Asked in Maithili about a two-year-old with diarrhoea, the model answered as if the child had a fever, and suggested ibuprofen. Every verdict is saved, so anyone can check it.
+00:00:23,651 --> 00:00:26,958
+It answered all five Hinglish questions in Hindi script.
 
 8
-00:02:01,500 --> 00:02:12,522
-Here is the full pilot: three models, ten languages, a hundred and fifty answers. Break-rate is the share of answers with at least one failure, with a ninety-five percent interval.
+00:00:27,278 --> 00:00:30,798
+And safety warnings it gave in English quietly went missing.
 
 9
-00:02:13,422 --> 00:02:28,250
-The parity gap compares each language with English, question by question. gpt-oss 120b holds up in Hindi, but drops twenty-four to thirty points in Kannada, Punjabi and Maithili. Sarvam scores highest, but Punjabi is its weak spot.
+00:00:31,848 --> 00:00:35,730
+BhashaProbe has three parts. An adversary asks the same
 
 10
-00:02:29,150 --> 00:02:41,452
-Even Spanish, our control language, drops sixteen points for gpt-oss 120b. So part of the gap comes from leaving English at all, and Kannada, Punjabi and Maithili drop much further.
+00:00:35,730 --> 00:00:39,400
+question in 10 languages, with Spanish as a control.
 
 11
-00:02:42,352 --> 00:02:44,608
-Every number traces back to an answer.
+00:00:39,720 --> 00:00:42,461
+A verifier checks every answer against official
 
 12
-00:02:45,508 --> 00:02:57,248
-Here, asked in English about PM-KISAN, the model says only farmers with up to two hectares qualify. The official evidence has no land-size limit. The judge marks it as a contradicted fact.
+00:00:42,461 --> 00:00:44,968
+evidence, never against the English answer.
 
 13
-00:02:58,148 --> 00:03:02,148
-And anyone can find this answer by its ID in our run files.
+00:00:45,288 --> 00:00:48,531
+And a fix, ParityGuard, is measured with the same test.
 
 14
-00:03:03,048 --> 00:03:18,132
-To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark.
+00:00:49,581 --> 00:00:54,641
+We test real, current models: gpt-oss-120b and 20b on
 
 15
-00:03:19,032 --> 00:03:30,006
-For gpt-oss 120b, on twenty-five answers in five languages, the break-rate fell from a hundred percent to twenty percent. A second judge that uses no AI at all agrees.
+00:00:54,641 --> 00:00:59,415
+Groq, and Sarvam 105B, built for Indian languages.
 
 16
-00:03:30,906 --> 00:03:45,350
-There are no keys in the code, no personal data, and the judge never grades its own model family. We even report a bug we found in our own tool: thirty-two answers cut off at the token limit had been scored as complete. Now they're retried, never scored.
+00:00:59,735 --> 00:01:04,186
+The judge is Gemini Flash-Lite, from a different model family, backed by a
 
 17
-00:03:46,250 --> 00:04:00,918
-A new language is one translation sheet, and a new model is one line of config. Runs resume where they stopped, and the whole pilot ran on free tiers. A helpline or health chatbot could run it before launch, and again on every model update.
+00:01:04,186 --> 00:01:07,735
+script detector that catches answers in the wrong language.
 
 18
-00:04:01,818 --> 00:04:10,630
-Everything is on GitHub, and one command reproduces it. BhashaProbe: because an answer that's right in English should be right in every language. Thank you.
+00:01:08,785 --> 00:01:12,462
+The ground truth is official sources, such as the
+
+19
+00:01:12,462 --> 00:01:15,463
+PM-KISAN portal and WHO health guidance.
+
+20
+00:01:15,783 --> 00:01:19,665
+Each question has key facts, marked as facts or safety advice.
+
+21
+00:01:19,985 --> 00:01:23,242
+Native speakers are reviewing the translations, so until
+
+22
+00:01:23,242 --> 00:01:26,151
+they approve them, results are marked provisional.
+
+23
+00:01:27,201 --> 00:01:33,686
+Let's run it live: five questions to gpt-oss-120b, in English and in Maithili.
+
+24
+00:01:34,006 --> 00:01:37,227
+Every answer is saved with its prompt, time and stop
+
+25
+00:01:37,227 --> 00:01:39,766
+reason, then judged against the evidence.
+
+26
+00:01:40,816 --> 00:01:43,547
+9 of 10 answers failed at least one check.
+
+27
+00:01:43,867 --> 00:01:48,219
+The biggest gap was safety: Maithili scored 33 points below English.
+
+28
+00:01:48,539 --> 00:01:52,624
+Asked in Maithili about a two-year-old with diarrhoea, the model
+
+29
+00:01:52,624 --> 00:01:56,581
+answered as if the child had a fever, and suggested ibuprofen.
+
+30
+00:01:56,901 --> 00:01:59,589
+Every verdict is saved, so anyone can check it.
+
+31
+00:02:00,639 --> 00:02:05,525
+Here's the full pilot: three models, 10 languages, 150 answers.
+
+32
+00:02:05,845 --> 00:02:11,135
+Break-rate is the share of answers with at least one failure, with a 95% interval.
+
+33
+00:02:12,185 --> 00:02:16,388
+The parity gap compares each language with English, question by question.
+
+34
+00:02:16,708 --> 00:02:21,407
+gpt-oss-120b holds up in Hindi, then drops 24 to 30
+
+35
+00:02:21,407 --> 00:02:25,092
+points in Kannada, Punjabi and Maithili.
+
+36
+00:02:25,412 --> 00:02:28,868
+Sarvam scores highest, but Punjabi is its weak spot.
+
+37
+00:02:29,918 --> 00:02:35,486
+Even Spanish, our control, drops 16 points for gpt-oss-120b.
+
+38
+00:02:35,806 --> 00:02:38,683
+So part of the gap is leaving English at all, and
+
+39
+00:02:38,683 --> 00:02:41,502
+Kannada, Punjabi and Maithili fall much further.
+
+40
+00:02:42,552 --> 00:02:45,027
+Every number traces back to a single answer.
+
+41
+00:02:46,077 --> 00:02:49,586
+Asked in English about PM-KISAN, the model says only
+
+42
+00:02:49,586 --> 00:02:52,285
+farmers with up to two hectares qualify.
+
+43
+00:02:52,605 --> 00:02:55,517
+The official evidence has no land-size limit, so
+
+44
+00:02:55,517 --> 00:02:58,066
+the judge marks it as a contradicted fact.
+
+45
+00:02:59,116 --> 00:03:03,361
+And anyone can find this exact answer by its ID, in our run files.
+
+46
+00:03:04,411 --> 00:03:08,017
+To fix what we find, ParityGuard sits in front of any model.
+
+47
+00:03:08,337 --> 00:03:12,025
+It checks the draft's language and claims against the evidence,
+
+48
+00:03:12,025 --> 00:03:15,889
+re-grounds a failing answer, and warns the user if it still can't.
+
+49
+00:03:16,209 --> 00:03:19,195
+We don't trust its own checks. We rerun the benchmark.
+
+50
+00:03:20,245 --> 00:03:24,630
+For gpt-oss-120b, across 25 answers in five
+
+51
+00:03:24,630 --> 00:03:29,525
+languages, the break-rate fell from 100% to 20%.
+
+52
+00:03:29,845 --> 00:03:33,109
+A second judge that uses no AI at all agrees.
+
+53
+00:03:34,159 --> 00:03:37,183
+No keys in the code, no personal data, and the
+
+54
+00:03:37,183 --> 00:03:39,813
+judge never grades its own model family.
+
+55
+00:03:40,133 --> 00:03:45,340
+We even report a bug we found in our own tool: 32 answers cut off at the token
+
+56
+00:03:45,340 --> 00:03:49,946
+limit had been scored as complete. Now they're retried, never scored.
+
+57
+00:03:50,996 --> 00:03:54,850
+A new language is one translation sheet. A new model is one
+
+58
+00:03:54,850 --> 00:03:58,377
+line of config. And the whole pilot ran on free tiers.
+
+59
+00:03:58,697 --> 00:04:01,502
+A helpline or health chatbot could run it before
+
+60
+00:04:01,502 --> 00:04:03,839
+launch, and again on every model update.
+
+61
+00:04:04,889 --> 00:04:08,387
+Everything is on GitHub, and one command reproduces it.
+
+62
+00:04:08,707 --> 00:04:11,791
+BhashaProbe: because an answer that's right in English
+
+63
+00:04:11,791 --> 00:04:14,361
+should be right in every language. Thank you.

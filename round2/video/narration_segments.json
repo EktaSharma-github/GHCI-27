@@ -1,20 +1,62 @@
 [
-["cover","slide:01_cover","If you ask an AI chatbot about a government scheme in English, you might get a good answer. Ask the same question in Maithili, and you might not. We built Bhasha Probe to measure that gap, with evidence."],
-["problem","slide:02_problem","In our pilot, G P T O S S one-twenty B scored thirty points lower in Maithili than in English, on the same questions. It answered every Hinglish question in Hindi script. And safety warnings it gave in English went missing."],
-["solution","slide:03_solution","Bhasha Probe is three things. An adversary that asks the same question in ten languages: English, Hindi, Hinglish, Marathi, Bengali, Telugu, Kannada, Punjabi, Maithili, and Spanish as a control. A verifier that checks every answer against official evidence, not against English. And a fix, Parity Guard, which we measure with the same test."],
-["pipeline","slide:04_pipeline","Probe sends each question to the models we test: G P T O S S one-twenty B and twenty B, and Sarvam one-oh-five B, which is built for Indian languages. Verify uses Gemini Flash Lite as the judge, from a different model family than all of them, plus a script detector."],
-["data","slide:07_data","The ground truth is official sources, like the P M Kisan portal, and W H O health guidance. Each question has key facts, marked as facts or safety advice. Native speakers review the translations, and until they approve them, results are marked provisional."],
-["term","term","Let's run it live. This sends five questions to G P T O S S one-twenty B in English and in Maithili, then judges every answer against the evidence. Each answer is saved with its prompt, time and stop reason, and the run ends by writing a scorecard."],
-["live","slide:live_result","In this run, nine of ten answers failed at least one check. The biggest gap was safety: Maithili scored thirty-three points below English. Asked in Maithili about a two-year-old with diarrhoea, the model answered as if the child had a fever, and suggested ibuprofen. Every verdict is saved, so anyone can check it."],
-["dash_top","dash:a_top","Here is the full pilot: three models, ten languages, a hundred and fifty answers. Break-rate is the share of answers with at least one failure, with a ninety-five percent interval."],
-["dash_gap","dash:b_gap","The parity gap compares each language with English, question by question. G P T O S S one-twenty B holds up in Hindi, but drops twenty-four to thirty points in Kannada, Punjabi and Maithili. Sarvam scores highest, but Punjabi is its weak spot."],
-["results","slide:08_results","Even Spanish, our control language, drops sixteen points for G P T O S S one-twenty B. So part of the gap comes from leaving English at all, and Kannada, Punjabi and Maithili drop much further."],
-["ev_list","dash:e_ev1","Every number traces back to an answer."],
-["ev_detail","dash:f_ev2","Here, asked in English about P M Kisan, the model says only farmers with up to two hectares qualify. The official evidence has no land-size limit. The judge marks it as a contradicted fact."],
-["evidence","slide:09_evidence","And anyone can find this answer by its I D in our run files."],
-["guard","slide:11_guard","To help fix what we find, Parity Guard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark."],
-["guard_dash","dash:d_guard","For G P T O S S one-twenty B, on twenty-five answers in five languages, the break-rate fell from a hundred percent to twenty percent. A second judge that uses no AI at all agrees."],
-["responsible","slide:12_responsible","There are no keys in the code, no personal data, and the judge never grades its own model family. We even report a bug we found in our own tool: thirty-two answers cut off at the token limit had been scored as complete. Now they're retried, never scored."],
-["scale","slide:13_scale","A new language is one translation sheet, and a new model is one line of config. Runs resume where they stopped, and the whole pilot ran on free tiers. A helpline or health chatbot could run it before launch, and again on every model update."],
-["close","slide:14_reproduce","Everything is on GitHub, and one command reproduces it. Bhasha Probe: because an answer that's right in English should be right in every language. Thank you."]
+{"id":"cover","sec":"The problem","bg":"slide:cover","motion":"zoom","s":[
+ ["Ask an AI chatbot about a government scheme in English, and you'll probably get a good answer.",null],
+ ["Ask the same question in Maithili, and you might get a wrong one, or an unsafe one.","h1"],
+ ["Bhasha Probe measures that gap, with evidence.",".lede"]]},
+{"id":"problem","sec":"The problem","bg":"slide:problem","motion":"zoom","s":[
+ ["In our pilot, G P T O S S one-twenty B scored thirty points lower in Maithili than in English, on the very same questions.",".cards .card:nth-child(1)"],
+ ["It answered all five Hinglish questions in Hindi script.",".cards .card:nth-child(2)"],
+ ["And safety warnings it gave in English quietly went missing.",".cards .card:nth-child(3)"]]},
+{"id":"solution","sec":"How it works","bg":"slide:solution","motion":"zoom","s":[
+ ["Bhasha Probe has three parts. An adversary asks the same question in ten languages, with Spanish as a control.",".cards.c3 .card:nth-child(1)"],
+ ["A verifier checks every answer against official evidence, never against the English answer.",".cards.c3 .card:nth-child(2)"],
+ ["And a fix, Parity Guard, is measured with the same test.",".cards.c3 .card:nth-child(3)"]]},
+{"id":"pipeline","sec":"How it works","bg":"slide:pipeline","motion":"zoom","s":[
+ ["We test real, current models: G P T O S S one-twenty B and twenty B on Groq, and Sarvam one-oh-five B, built for Indian languages.","px:698,510,252,226"],
+ ["The judge is Gemini Flash Lite, from a different model family, backed by a script detector that catches answers in the wrong language.","px:970,510,252,226"]]},
+{"id":"data","sec":"How it works","bg":"slide:data","motion":"zoom","s":[
+ ["The ground truth is official sources, such as the P M Kisan portal and W H O health guidance.",".card"],
+ ["Each question has key facts, marked as facts or safety advice.","ol li:nth-child(1)"],
+ ["Native speakers are reviewing the translations, so until they approve them, results are marked provisional.","ol li:nth-child(2),ol li:nth-child(3)"]]},
+{"id":"term","sec":"Live demo","bg":"term","motion":"none","s":[
+ ["Let's run it live: five questions to G P T O S S one-twenty B, in English and in Maithili.",null],
+ ["Every answer is saved with its prompt, time and stop reason, then judged against the evidence.",null]]},
+{"id":"live","sec":"Live demo","bg":"slide:live_result","motion":"zoom","s":[
+ ["Nine of ten answers failed at least one check.",".cards.c3 .card:nth-child(1)"],
+ ["The biggest gap was safety: Maithili scored thirty-three points below English.",".cards.c3 .card:nth-child(2)"],
+ ["Asked in Maithili about a two-year-old with diarrhoea, the model answered as if the child had a fever, and suggested ibuprofen.",".cards.c2 .card:nth-child(1)"],
+ ["Every verdict is saved, so anyone can check it.",".cards.c2 .card:nth-child(2)"]]},
+{"id":"dash_top","sec":"Pilot results","bg":"dash:a_top","motion":"zoom","s":[
+ ["Here's the full pilot: three models, ten languages, a hundred and fifty answers.","box:stats"],
+ ["Break-rate is the share of answers with at least one failure, with a ninety-five percent interval.","box:heat"]]},
+{"id":"dash_gap","sec":"Pilot results","bg":"dash:b_gap","motion":"zoom","s":[
+ ["The parity gap compares each language with English, question by question.","box:chart"],
+ ["G P T O S S one-twenty B holds up in Hindi, then drops twenty-four to thirty points in Kannada, Punjabi and Maithili.","box:chart"],
+ ["Sarvam scores highest, but Punjabi is its weak spot.","box:table"]]},
+{"id":"results","sec":"Pilot results","bg":"slide:results","motion":"zoom","s":[
+ ["Even Spanish, our control, drops sixteen points for G P T O S S one-twenty B.","table tr:nth-child(2) td:nth-child(11)"],
+ ["So part of the gap is leaving English at all, and Kannada, Punjabi and Maithili fall much further.","table tr:nth-child(2) td:nth-child(8),table tr:nth-child(2) td:nth-child(10)"]]},
+{"id":"ev_list","sec":"Pilot results","bg":"dash:e_ev1","motion":"zoom","s":[
+ ["Every number traces back to a single answer.","box:list"]]},
+{"id":"ev_detail","sec":"Pilot results","bg":"dash:f_ev2","motion":"zoom","s":[
+ ["Asked in English about P M Kisan, the model says only farmers with up to two hectares qualify.","px:100,496,860,72"],
+ ["The official evidence has no land-size limit, so the judge marks it as a contradicted fact.","box:summary"]]},
+{"id":"evidence","sec":"Pilot results","bg":"slide:evidence","motion":"zoom","s":[
+ ["And anyone can find this exact answer by its I D, in our run files.",".cards.c3 .card:nth-child(3)"]]},
+{"id":"guard","sec":"The fix","bg":"slide:guard","motion":"zoom","s":[
+ ["To fix what we find, Parity Guard sits in front of any model.","ol li:nth-child(1)"],
+ ["It checks the draft's language and claims against the evidence, re-grounds a failing answer, and warns the user if it still can't.","ol li:nth-child(2),ol li:nth-child(4)"],
+ ["We don't trust its own checks. We rerun the benchmark.",".card"]]},
+{"id":"guard_dash","sec":"The fix","bg":"dash:d_guard","motion":"zoom","s":[
+ ["For G P T O S S one-twenty B, across twenty-five answers in five languages, the break-rate fell from a hundred percent to twenty percent.","px:107,166,900,560"],
+ ["A second judge that uses no AI at all agrees.",null]]},
+{"id":"responsible","sec":"Responsible AI and scale","bg":"slide:responsible","motion":"zoom","s":[
+ ["No keys in the code, no personal data, and the judge never grades its own model family.",".cards .card:nth-child(1),.cards .card:nth-child(3)"],
+ ["We even report a bug we found in our own tool: thirty-two answers cut off at the token limit had been scored as complete. Now they're retried, never scored.",".cards .card:nth-child(6)"]]},
+{"id":"scale","sec":"Responsible AI and scale","bg":"slide:scale","motion":"zoom","s":[
+ ["A new language is one translation sheet. A new model is one line of config. And the whole pilot ran on free tiers.","ul:nth-of-type(1)"],
+ ["A helpline or health chatbot could run it before launch, and again on every model update.","div > div:nth-child(2) ul"]]},
+{"id":"close","sec":"Responsible AI and scale","bg":"slide:reproduce","motion":"zoom","s":[
+ ["Everything is on GitHub, and one command reproduces it.",".code"],
+ ["Bhasha Probe: because an answer that's right in English should be right in every language. Thank you.",null]]}
 ]
