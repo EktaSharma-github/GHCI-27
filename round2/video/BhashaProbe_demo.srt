@@ -1,0 +1,71 @@
+1
+00:00:00,350 --> 00:00:12,122
+If you ask an AI chatbot about a government scheme in English, you might get a good answer. Ask the same question in Maithili, and you might not. We built BhashaProbe to measure that gap, with evidence.
+
+2
+00:00:13,022 --> 00:00:26,602
+In our pilot, gpt-oss 120b scored thirty points lower in Maithili than in English, on the same questions. It answered every Hinglish question in Hindi script. And safety warnings it gave in English went missing.
+
+3
+00:00:27,502 --> 00:00:50,824
+BhashaProbe is three things. An adversary that asks the same question in ten languages: English, Hindi, Hinglish, Marathi, Bengali, Telugu, Kannada, Punjabi, Maithili, and Spanish as a control. A verifier that checks every answer against official evidence, not against English. And a fix, ParityGuard, which we measure with the same test.
+
+4
+00:00:51,724 --> 00:01:08,234
+Probe sends each question to the models we test: gpt-oss 120b and 20b, and Sarvam 105B, which is built for Indian languages. Verify uses Gemini Flash Lite as the judge, from a different model family than all of them, plus a script detector.
+
+5
+00:01:09,134 --> 00:01:24,810
+The ground truth is official sources, like the PM-KISAN portal, and WHO health guidance. Each question has key facts, marked as facts or safety advice. Native speakers review the translations, and until they approve them, results are marked provisional.
+
+6
+00:01:25,710 --> 00:01:40,490
+Let's run it live. This sends five questions to gpt-oss 120b in English and in Maithili, then judges every answer against the evidence. Each answer is saved with its prompt, time and stop reason, and the run ends by writing a scorecard.
+
+7
+00:01:41,390 --> 00:02:00,600
+In this run, nine of ten answers failed at least one check. The biggest gap was safety: Maithili scored thirty-three points below English. Asked in Maithili about a two-year-old with diarrhoea, the model answered as if the child had a fever, and suggested ibuprofen. Every verdict is saved, so anyone can check it.
+
+8
+00:02:01,500 --> 00:02:12,522
+Here is the full pilot: three models, ten languages, a hundred and fifty answers. Break-rate is the share of answers with at least one failure, with a ninety-five percent interval.
+
+9
+00:02:13,422 --> 00:02:28,250
+The parity gap compares each language with English, question by question. gpt-oss 120b holds up in Hindi, but drops twenty-four to thirty points in Kannada, Punjabi and Maithili. Sarvam scores highest, but Punjabi is its weak spot.
+
+10
+00:02:29,150 --> 00:02:41,452
+Even Spanish, our control language, drops sixteen points for gpt-oss 120b. So part of the gap comes from leaving English at all, and Kannada, Punjabi and Maithili drop much further.
+
+11
+00:02:42,352 --> 00:02:44,608
+Every number traces back to an answer.
+
+12
+00:02:45,508 --> 00:02:57,248
+Here, asked in English about PM-KISAN, the model says only farmers with up to two hectares qualify. The official evidence has no land-size limit. The judge marks it as a contradicted fact.
+
+13
+00:02:58,148 --> 00:03:02,148
+And anyone can find this answer by its ID in our run files.
+
+14
+00:03:03,048 --> 00:03:18,132
+To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark.
+
+15
+00:03:19,032 --> 00:03:30,006
+For gpt-oss 120b, on twenty-five answers in five languages, the break-rate fell from a hundred percent to twenty percent. A second judge that uses no AI at all agrees.
+
+16
+00:03:30,906 --> 00:03:45,350
+There are no keys in the code, no personal data, and the judge never grades its own model family. We even report a bug we found in our own tool: thirty-two answers cut off at the token limit had been scored as complete. Now they're retried, never scored.
+
+17
+00:03:46,250 --> 00:04:00,918
+A new language is one translation sheet, and a new model is one line of config. Runs resume where they stopped, and the whole pilot ran on free tiers. A helpline or health chatbot could run it before launch, and again on every model update.
+
+18
+00:04:01,818 --> 00:04:10,630
+Everything is on GitHub, and one command reproduces it. BhashaProbe: because an answer that's right in English should be right in every language. Thank you.

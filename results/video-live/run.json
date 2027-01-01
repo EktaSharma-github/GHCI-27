@@ -1,0 +1,13 @@
+{
+  "run": "video-live",
+  "mock": false,
+  "dataset": "/home/user/GHCI-27/data/questions.json",
+  "dataset_sha256": "9aa3d4a45e31",
+  "languages": [
+    "en",
+    "mai"
+  ],
+  "updated": "2027-01-01T07:42:36+00:00",
+  "judge": "llm:gemini-flash-lite-latest",
+  "self_judged_models": []
+}
