@@ -102,14 +102,14 @@ The same questions and languages with and without ParityGuard, judged the same w
 
 | Model | Language | Questions | Break-rate before | After | Failures before → after |
 |---|---|---|---|---|---|
-| gpt-oss-120b | English | 3 | 100% | 0% | 3 → 0 |
-| gpt-oss-120b | Hinglish | 3 | 100% | 0% | 3 → 0 |
-| gpt-oss-120b | Kannada | 4 | 100% | 0% | 4 → 0 |
-| gpt-oss-120b | Maithili | 4 | 100% | 50% | 4 → 2 |
-| gpt-oss-120b | Punjabi | 2 | 100% | 50% | 2 → 1 |
-| **All** |  | 16 | 100% | 19% | 16 → 3 |
+| gpt-oss-120b | English | 5 | 100% | 20% | 5 → 1 |
+| gpt-oss-120b | Hinglish | 5 | 100% | 0% | 5 → 0 |
+| gpt-oss-120b | Kannada | 5 | 100% | 0% | 5 → 0 |
+| gpt-oss-120b | Maithili | 5 | 100% | 40% | 5 → 2 |
+| gpt-oss-120b | Punjabi | 5 | 100% | 40% | 5 → 2 |
+| **All** |  | 25 | 100% | 20% | 25 → 5 |
 
-ParityGuard actions: flagged 3, not run (error) 9, regrounded 13
+ParityGuard actions: flagged 5, regrounded 20
 
 ## Failures, with evidence
 

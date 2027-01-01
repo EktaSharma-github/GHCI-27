@@ -106,7 +106,7 @@ Cut the wait in editing. When it finishes, open `results/video-live/report.md` a
 **SHOW:** Slide 11. If the dashboard shows "ParityGuard: before and after", show that instead.
 
 **SAY:**
-> To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark. For gpt-oss-120b, on sixteen answers in five languages, the break-rate fell from a hundred percent to nineteen percent. A second judge that uses no AI at all agrees.
+> To help fix what we find, ParityGuard sits in front of any model. It checks the draft answer's language and its claims against the evidence, re-grounds the answer if it fails, and warns the user if it still can't. We don't trust its own checks: we rerun the benchmark. For gpt-oss-120b, on twenty-five answers in five languages, the break-rate fell from a hundred percent to twenty percent. A second judge that uses no AI at all agrees.
 
 ## 7 · Responsible AI and close (3:45–4:10)
 
